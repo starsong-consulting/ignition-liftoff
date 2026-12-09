@@ -1,5 +1,14 @@
 # Rocket.Chat Desktop App
 
+## Ignition Liftoff
+
+This branch builds Ignition Liftoff, a rebranded copy of the Rocket.Chat desktop app. It installs next to the stock app (own app ID, user data folder and `ignition-liftoff://` links), never updates itself, and runs a bundled web UI in every workspace. A workspace's context menu switches between the bundled UI ("Restore server UI") and back ("Use Ignition Liftoff UI"). The choice is saved per workspace.
+
+- Web UI: `yarn fetch-web-ui` copies the standalone client build (`index.html` and `bundle/`) into `build/web-ui`, which ships as `resources/web-ui`. It reads `../Rocket.Chat/apps/meteor/vite/dist` unless `WEB_UI_DIST` points elsewhere. `yarn build-mac`, `yarn build-linux` and `yarn build-win` run it first. For `yarn start`, run it once by hand.
+- Icons: replace `build/icon-source.svg` and run `yarn build-icons` (needs `rsvg-convert` from librsvg). It rewrites the app, installer, AppX, tray and DMG artwork. Do not run `yarn build-assets`, which writes the Rocket.Chat artwork back.
+- macOS packages are ad-hoc signed and not notarized.
+
+
 [![Latest release](https://img.shields.io/github/v/release/RocketChat/Rocket.Chat.Electron)](https://github.com/RocketChat/Rocket.Chat.Electron/releases/latest)
 [![Total downloads](https://img.shields.io/github/downloads/RocketChat/Rocket.Chat.Electron/total.svg)](https://github.com/RocketChat/Rocket.Chat.Electron/releases)
 ![Dependencies](https://img.shields.io/librariesio/github/RocketChat/Rocket.Chat.Electron)
