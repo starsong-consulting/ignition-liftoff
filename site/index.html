@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignition Liftoff: Rocket.Chat with rooms and threads in panes</title>
+<meta name="description" content="A desktop client for Rocket.Chat 8.9 and newer that keeps several rooms and threads open side by side in panes. Free and open source.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Ignition Liftoff">
+<meta property="og:description" content="A desktop client for Rocket.Chat that keeps several rooms and threads open side by side in panes.">
+<meta property="og:image" content="{{site}}media/poster.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/b612-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="88" height="88">
+      <h1>Ignition Liftoff</h1>
+    </div>
+    <p class="lede">A desktop client for Rocket.Chat that keeps several rooms and threads open side by side, in panes you can split, drag and rearrange.</p>
+    <nav class="get" aria-label="Download">
+      <a class="button" data-os="mac" href="#mac">Download for macOS</a>
+      <a class="button" data-os="windows" href="#windows">Download for Windows</a>
+      <a class="button" data-os="linux" href="#linux">Download for Linux</a>
+    </nav>
+    <p class="facts">Version {{version}}. Works with Rocket.Chat servers 8.9 and newer. Free and open source under the MIT license.</p>
+  </div>
+
+  <figure class="demo">
+    <div class="window">
+      <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <video id="demo" controls playsinline preload="metadata" poster="media/poster.jpg" width="1440" height="810" aria-describedby="demo-caption">
+        <source src="media/demo.mp4" type="video/mp4">
+        <track kind="chapters" src="media/chapters.vtt" srclang="en" label="Chapters" default>
+        <a href="media/demo.mp4">Download the demo video</a>
+      </video>
+    </div>
+    <figcaption id="demo-caption">
+      <span class="visually-hidden">A 45-second demo without sound. Chapters:</span>
+      <ol class="chapters">{{chapters}}</ol>
+    </figcaption>
+  </figure>
+
+  <svg class="pad" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset=".35" stop-color="#fff0b8"/>
+        <stop offset=".75" stop-color="#ffab3d"/>
+        <stop offset="1" stop-color="#ff6326" stop-opacity=".9"/>
+      </linearGradient>
+    </defs>
+    <g class="flames">
+      <path d="M560 0c-26 46-37 92-37 130 0 54 17 92 37 123 20-31 37-69 37-123 0-38-11-84-37-130z" fill="url(#flame)" opacity=".9"/>
+      <path d="M880 0c-26 46-37 92-37 130 0 54 17 92 37 123 20-31 37-69 37-123 0-38-11-84-37-130z" fill="url(#flame)" opacity=".9"/>
+      <path d="M720 0c-43 69-62 131-62 185 0 69 26 123 62 169 35-46 62-100 62-169 0-54-19-116-62-185z" fill="url(#flame)"/>
+    </g>
+    <g class="smoke">
+      <circle cx="-30" cy="250" r="100"/><circle cx="190" cy="235" r="110"/><circle cx="360" cy="250" r="105"/>
+      <circle cx="530" cy="225" r="100"/><circle cx="720" cy="215" r="95"/><circle cx="910" cy="225" r="100"/>
+      <circle cx="1080" cy="250" r="105"/><circle cx="1250" cy="235" r="110"/><circle cx="1470" cy="250" r="100"/>
+      <circle cx="60" cy="260" r="80"/><circle cx="1380" cy="260" r="80"/>
+      <rect x="-100" y="235" width="1640" height="40"/>
+    </g>
+  </svg>
+</header>
+
+<main id="main">
+  <section class="intro" aria-labelledby="who">
+    <h2 id="who">Who it is for</h2>
+    <p>Ignition Liftoff is for people who follow several conversations at once: a support queue next to an incident channel, a project room next to its busiest thread. Every room you open lives in a pane, every pane can hold tabs, and the layout is saved per user, so it comes back after a restart.</p>
+    <p>It is built on the Rocket.Chat desktop app and ships its own copy of the Rocket.Chat web client with a pane workspace added. It installs next to the stock Rocket.Chat app, with its own settings folder, and never updates itself.</p>
+  </section>
+
+  <section class="download" id="download" aria-labelledby="download-heading">
+    <h2 id="download-heading">Download version {{version}}</h2>
+    <p class="download-note">All files are on the <a href="https://github.com/starsong-consulting/ignition-liftoff/releases/latest">release page</a>. The builds are not signed yet, so each system asks for one extra step the first time.</p>
+    <div class="platforms">
+      <article class="platform" id="mac" data-os="mac">
+        <h3>macOS</h3>
+        <ul class="files">{{downloads.mac}}</ul>
+        <p>After moving the app to Applications, run this once in Terminal. Without it, macOS reports the app as damaged.</p>
+        <div class="command">
+          <code id="xattr">xattr -dr com.apple.quarantine "/Applications/Ignition Liftoff.app"</code>
+          <button type="button" class="copy" data-copy="xattr">Copy</button>
+        </div>
+      </article>
+      <article class="platform" id="windows" data-os="windows">
+        <h3>Windows</h3>
+        <ul class="files">{{downloads.windows}}</ul>
+        <p>SmartScreen warns about an unknown publisher. Choose <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p>
+      </article>
+      <article class="platform" id="linux" data-os="linux">
+        <h3>Linux</h3>
+        <ul class="files">{{downloads.linux}}</ul>
+        <p>Make the file executable, for example with <code>chmod +x</code>, and start it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="guide" aria-labelledby="guide-heading">
+    <h2 id="guide-heading">How to use it</h2>
+    <div class="guide-layout">
+      <nav class="rooms" aria-label="Guide sections">
+        <ul>
+          <li><a href="#panes">panes-and-tabs</a></li>
+          <li><a href="#opening-rooms">opening-rooms</a></li>
+          <li><a href="#drag-and-drop">drag-and-drop</a></li>
+          <li><a href="#threads">threads</a></li>
+          <li><a href="#arranging">arranging</a></li>
+          <li><a href="#narrow-windows">narrow-windows</a></li>
+          <li><a href="#sso">sso-login</a></li>
+          <li><a href="#server-ui">server-ui</a></li>
+        </ul>
+      </nav>
+
+      <div class="panes">
+        <section class="pane" id="panes" aria-labelledby="h-panes">
+          <h3 class="tab" id="h-panes">Panes and tabs</h3>
+          <div class="pane-body">
+            <p>A pane has a tab bar, and each tab is a room or a thread. Panes sit next to or above each other. Resize them by dragging the line between them, or focus the line and use the arrow keys.</p>
+            <p>The pane with focus has a blue line on its active tab, and the address and keyboard shortcuts follow that pane. Tabs show unread counts, and the count turns red when you are mentioned.</p>
+            <figure><img src="images/panes.png" width="1600" height="900" loading="lazy" alt="Four rooms in three panes: launch-control and design-review as tabs on the left, telemetry above ground-ops on the right."></figure>
+          </div>
+        </section>
+
+        <section class="pane" id="opening-rooms" aria-labelledby="h-opening">
+          <h3 class="tab" id="h-opening">Opening rooms</h3>
+          <div class="pane-body">
+            <p>You choose where a room goes when you click it in the sidebar or follow a link to it. Open the <kbd>⋮</kbd> menu of any pane and pick a mode under <em>Open rooms</em>:</p>
+            <dl class="modes">
+              <dt>As a new tab</dt><dd>Adds the room as a tab of the focused pane. This is the default.</dd>
+              <dt>In a new pane</dt><dd>Opens it in a new pane to the right of the focused one.</dd>
+              <dt>In place of the current room</dt><dd>Replaces the room the focused pane shows, like the stock client.</dd>
+            </dl>
+            <p>A room that is already open just gets focus.</p>
+            <figure><img src="images/pane-menu.png" width="1600" height="900" loading="lazy" alt="The pane menu, with the three open modes listed under Open rooms."></figure>
+          </div>
+        </section>
+
+        <section class="pane" id="drag-and-drop" aria-labelledby="h-drag">
+          <h3 class="tab" id="h-drag">Drag and drop</h3>
+          <div class="pane-body">
+            <p>Drag a room from the sidebar, a tab, a room's header or a <em>View thread</em> button, and drop it:</p>
+            <ul>
+              <li>on a pane's tab bar or the middle of a pane, to add it as a tab there</li>
+              <li>near one side of a pane, to split that pane and put the room on that side</li>
+              <li>on the line between two panes, to put it in a new pane between them</li>
+              <li>on the outer edge of the workspace, to give it a pane along that whole edge</li>
+            </ul>
+            <p>A highlight shows where the room lands before you let go.</p>
+            <figure><img src="images/drag-to-split.png" width="1600" height="900" loading="lazy" alt="A room dragged over the right half of the telemetry pane, with a highlight labeled Split right."></figure>
+          </div>
+        </section>
+
+        <section class="pane" id="threads" aria-labelledby="h-threads">
+          <h3 class="tab" id="h-threads">Threads</h3>
+          <div class="pane-body">
+            <p>A thread can have a pane of its own. Choose <em>Open thread in new pane</em> in a message's <kbd>⋯</kbd> menu, use the expand button in the thread panel, or drag the <em>View thread</em> button into the workspace.</p>
+            <figure><img src="images/thread-pane.png" width="1600" height="900" loading="lazy" alt="The launch-control room on the left and one of its threads in its own pane on the right."></figure>
+          </div>
+        </section>
+
+        <section class="pane" id="arranging" aria-labelledby="h-arranging">
+          <h3 class="tab" id="h-arranging">Arranging panes</h3>
+          <div class="pane-body">
+            <p>The buttons above your name in the sidebar arrange every open room at once. <em>Columns</em>, <em>Rows</em> and <em>Grid</em> give each room its own pane. <em>Tabs</em> gathers every room into one pane. <em>Equalize</em> makes all panes the same size.</p>
+            <p>The same options are in each pane's <kbd>⋮</kbd> menu, along with moving the current tab into a new pane on the right or below.</p>
+            <figure><img src="images/panes-dark.png" width="1600" height="900" loading="lazy" alt="The same four rooms in three panes, in the dark theme."></figure>
+          </div>
+        </section>
+
+        <section class="pane" id="narrow-windows" aria-labelledby="h-narrow">
+          <h3 class="tab" id="h-narrow">Narrow windows</h3>
+          <div class="pane-body">
+            <p>Every pane needs at least 320 by 220 pixels. When the window gets too small for that, the panes that do not fit fold into tabs of one pane. They unfold again when there is room, because the layout itself stays as you left it.</p>
+          </div>
+        </section>
+
+        <section class="pane" id="sso" aria-labelledby="h-sso">
+          <h3 class="tab" id="h-sso">Logging in with SSO</h3>
+          <div class="pane-body">
+            <p>Some login methods finish in your web browser, which then sends you back to the desktop app through a <code>rocketchat://</code> link. Ignition Liftoff registers for these links when it starts.</p>
+            <p>If you also use the stock Rocket.Chat app, whichever of the two started last receives the link. Start Ignition Liftoff again before you log in.</p>
+          </div>
+        </section>
+
+        <section class="pane" id="server-ui" aria-labelledby="h-server">
+          <h3 class="tab" id="h-server">Switching back to the server's UI</h3>
+          <div class="pane-body">
+            <p>Right-click a workspace in the server list to switch between the bundled client (<em>Use Ignition Liftoff UI</em>) and the server's own client (<em>Restore server UI</em>). The choice is saved per workspace.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>
+    <h2>Source</h2>
+    <ul>
+      <li><a href="https://github.com/starsong-consulting/ignition-liftoff">starsong-consulting/ignition-liftoff</a>: the desktop app, a fork of the Rocket.Chat desktop app</li>
+      <li><a href="https://github.com/teal-bauer/Rocket.Chat-panes">teal-bauer/Rocket.Chat-panes</a>: the web client with panes, a fork of Rocket.Chat</li>
+    </ul>
+  </div>
+  <p>Ignition Liftoff is based on Rocket.Chat. It is not an official Rocket.Chat product. MIT license. Set in B612 and Source Serif 4, both under the SIL Open Font License. This page sets no cookies and loads nothing from other sites.</p>
+</footer>
+</body>
+</html>

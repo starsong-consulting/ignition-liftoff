@@ -1,0 +1,42 @@
+name: Pages
+
+# Rebuilds the landing page when it changes and after each Build run, which is when a new release appears.
+on:
+  push:
+    branches: [ignition-liftoff]
+    paths: ['site/**', 'docs/images/**', 'build/icon-source.svg', '.github/workflows/pages.yml']
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ignition-liftoff
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node site/build.mjs _site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
