@@ -1,5 +1,6 @@
 /node_modules
 /app
+/build/web-ui
 /workspaces/*
 # Standalone tooling scripts (not part of main app, run with ts-node)
 /scripts

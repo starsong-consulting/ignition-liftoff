@@ -7,6 +7,7 @@ export const SERVER_URL_RESOLVED = 'server/url-resolved';
 export const SERVER_DOCUMENT_VIEWER_OPEN_URL =
   'server/document-viewer/open-url';
 export const SERVER_UI_PREVIEW_CHANGED = 'server/ui-preview-changed';
+export const SERVER_BUNDLED_UI_TOGGLED = 'server/bundled-ui-toggled';
 
 export type ServersActionTypeToPayloadMap = {
   [SERVERS_LOADED]: {
@@ -24,5 +25,9 @@ export type ServersActionTypeToPayloadMap = {
     url: Server['url'];
     uiPreview: string | undefined;
     uiPreviewSource: string | undefined;
+  };
+  [SERVER_BUNDLED_UI_TOGGLED]: {
+    url: Server['url'];
+    isBundledUiDisabled: boolean;
   };
 };

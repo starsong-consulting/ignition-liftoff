@@ -666,6 +666,7 @@
       "clearStorageData": "Clear Storage Data",
       "copyCurrentUrl": "Copy URL",
       "updateUiPreview": "Update UI preview",
+      "useBundledUi": "Use {{- appName}} UI",
       "reloadClearingCache": "Force reload",
       "serverInfo": "Server info",
       "supportedVersionsInfo": "Supported Versions Info",

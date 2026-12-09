@@ -2,7 +2,10 @@ import type { Session } from 'electron';
 import { session } from 'electron';
 
 import { getWebContentsByServerUrl } from '.';
-import { SERVER_UI_PREVIEW_CHANGED } from '../../../servers/actions';
+import {
+  SERVER_BUNDLED_UI_TOGGLED,
+  SERVER_UI_PREVIEW_CHANGED,
+} from '../../../servers/actions';
 import { dispatch, select } from '../../../store';
 
 export type UiOverrideBundle = {
@@ -50,7 +53,7 @@ const serverRoutes = [
 // Vite `build.assetsDir` of the standalone client.
 const bundleAssetsPath = '/bundle/';
 
-// ponytail: in-memory only, so a restart always returns every server to its own UI.
+// In-memory only; every start applies the overrides again.
 const overrides = new Map<
   string,
   {
@@ -274,8 +277,13 @@ export const applyUiOverride = async (
   return bundle.label;
 };
 
+// Restoring the server's UI also keeps the bundled UI off for that server across restarts.
 export const clearUiOverride = async (serverUrl: string) => {
   nextGeneration(serverUrl);
+  dispatch({
+    type: SERVER_BUNDLED_UI_TOGGLED,
+    payload: { url: serverUrl, isBundledUiDisabled: true },
+  });
   const override = overrides.get(serverUrl);
   if (!override) {
     return;

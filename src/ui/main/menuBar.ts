@@ -9,6 +9,8 @@ import { relaunchApp } from '../../app/main/app';
 import { DOWNLOADS_SIMULATION_REQUESTED } from '../../downloads/actions';
 import { loggers } from '../../logging/scopes';
 import { CERTIFICATES_CLEARED } from '../../navigation/actions';
+import { SERVER_BUNDLED_UI_TOGGLED } from '../../servers/actions';
+import { BUNDLED_UI_SOURCE } from '../../servers/common';
 import { dispatch, select, Service } from '../../store';
 import type { RootState } from '../../store/rootReducer';
 import {
@@ -1371,15 +1373,17 @@ export const getServerContextMenuTemplate = (
     },
     ...on(!!server?.uiPreview, () => [
       { type: 'separator' } as MenuItemConstructorOptions,
-      {
-        id: 'updateUiPreview',
-        label: t('sidebar.item.updateUiPreview'),
-        click: () => {
-          updateUiPreviewWithDialog(url).catch((error) =>
-            loggers.ui.error('Failed to update the UI preview', error)
-          );
-        },
-      } as MenuItemConstructorOptions,
+      ...on(server?.uiPreviewSource !== BUNDLED_UI_SOURCE, () => [
+        {
+          id: 'updateUiPreview',
+          label: t('sidebar.item.updateUiPreview'),
+          click: () => {
+            updateUiPreviewWithDialog(url).catch((error) =>
+              loggers.ui.error('Failed to update the UI preview', error)
+            );
+          },
+        } as MenuItemConstructorOptions,
+      ]),
       {
         id: 'restoreServerUi',
         label: t('menus.restoreServerUi'),
@@ -1387,6 +1391,19 @@ export const getServerContextMenuTemplate = (
           clearUiOverride(url).catch((error) =>
             loggers.ui.error('Failed to restore the server UI', error)
           );
+        },
+      } as MenuItemConstructorOptions,
+    ]),
+    ...on(!server?.uiPreview && !!server?.isBundledUiDisabled, () => [
+      { type: 'separator' } as MenuItemConstructorOptions,
+      {
+        id: 'useBundledUi',
+        label: t('sidebar.item.useBundledUi', { appName: app.name }),
+        click: () => {
+          dispatch({
+            type: SERVER_BUNDLED_UI_TOGGLED,
+            payload: { url, isBundledUiDisabled: false },
+          });
         },
       } as MenuItemConstructorOptions,
     ]),

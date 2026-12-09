@@ -290,18 +290,19 @@ Right-click a workspace tab or the titlebar workspace name. The Menu key or
 Shift+F10 also opens it on a focused tab. Source: `getServerContextMenuTemplate`
 in `src/ui/main/menuBar.ts`.
 
-| Visible name      | Key                                | Notes                                                   | Platform |
-| ----------------- | ---------------------------------- | ------------------------------------------------------- | -------- |
-| Reload            | `sidebar.item.reload`              | Command+R or Ctrl+R.                                    | All      |
-| Force reload      | `sidebar.item.reloadClearingCache` | Opens "Keep your login session?".                       | All      |
-| Copy URL          | `sidebar.item.copyCurrentUrl`      |                                                         | All      |
-| Mute workspace    | `sidebar.item.muteWorkspace`       | Checkbox. Mutes the sound of the workspace.             | All      |
-| Open DevTools     | `sidebar.item.openDevTools`        | DevTools of that workspace.                             | All      |
-| Server info       | `sidebar.item.serverInfo`          | Opens the Server Information modal.                     | All      |
-| Update UI preview | `sidebar.item.updateUiPreview`     | Shows only when the workspace runs a web UI preview.    | All      |
-| Restore server UI | `menus.restoreServerUi`            | Shows only when the workspace runs a web UI preview.    | All      |
-| Remove            | `sidebar.item.remove`              | Removes the workspace.                                  | All      |
-| Add workspace     | `sidebar.item.addWorkspace`        | Command+N or Ctrl+N. Hidden when adding servers is off. | All      |
+| Visible name            | Key                                | Notes                                                                               | Platform |
+| ----------------------- | ---------------------------------- | ----------------------------------------------------------------------------------- | -------- |
+| Reload                  | `sidebar.item.reload`              | Command+R or Ctrl+R.                                                                | All      |
+| Force reload            | `sidebar.item.reloadClearingCache` | Opens "Keep your login session?".                                                   | All      |
+| Copy URL                | `sidebar.item.copyCurrentUrl`      |                                                                                     | All      |
+| Mute workspace          | `sidebar.item.muteWorkspace`       | Checkbox. Mutes the sound of the workspace.                                         | All      |
+| Open DevTools           | `sidebar.item.openDevTools`        | DevTools of that workspace.                                                         | All      |
+| Server info             | `sidebar.item.serverInfo`          | Opens the Server Information modal.                                                 | All      |
+| Update UI preview       | `sidebar.item.updateUiPreview`     | Shows only when the workspace runs a web UI preview.                                | All      |
+| Restore server UI       | `menus.restoreServerUi`            | Shows only when the workspace runs a web UI preview.                                | All      |
+| Use Ignition Liftoff UI | `sidebar.item.useBundledUi`        | Shows only after Restore server UI turned the bundled web UI off for the workspace. | All      |
+| Remove                  | `sidebar.item.remove`              | Removes the workspace.                                                              | All      |
+| Add workspace           | `sidebar.item.addWorkspace`        | Command+N or Ctrl+N. Hidden when adding servers is off.                             | All      |
 
 ### Workspace content context menu
 

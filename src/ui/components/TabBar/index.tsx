@@ -3,6 +3,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
+import { BUNDLED_UI_SOURCE } from '../../../servers/common';
 import { dispatch } from '../../../store';
 import type { RootState } from '../../../store/rootReducer';
 import { SIDE_BAR_ADD_NEW_SERVER_CLICKED } from '../../actions';
@@ -155,7 +156,11 @@ export const TabBar = ({
               favicon={server.favicon ?? null}
               isSelected={server.selected}
               badge={server.badge}
-              uiPreview={server.uiPreview}
+              uiPreview={
+                server.uiPreviewSource === BUNDLED_UI_SOURCE
+                  ? undefined
+                  : server.uiPreview
+              }
               userLoggedIn={server.userLoggedIn}
               isAudible={server.isAudible}
               isAudioMuted={server.isAudioMuted}

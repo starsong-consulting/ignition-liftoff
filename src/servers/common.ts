@@ -74,6 +74,8 @@ export type Server = {
   uiPreview?: string;
   /** Settings input of that preview, which keys its UI preview history entry. */
   uiPreviewSource?: string;
+  /** Set once the user restores the server's own UI in place of the bundled one. */
+  isBundledUiDisabled?: boolean;
   presence?: UserPresence;
   presenceStatusText?: string;
   presenceConnection?: 'connected' | 'connecting' | 'disconnected';
@@ -85,6 +87,9 @@ export type Server = {
   isAudioMuted?: boolean;
   mediaCapture?: Partial<Record<MediaCaptureSource, MediaCaptureState>>;
 };
+
+// `uiPreviewSource` of the web UI that ships with the app.
+export const BUNDLED_UI_SOURCE = 'bundled';
 
 // Conference pages host a call and are built to run in their own window; a
 // server view restored onto one has no way back to the app.

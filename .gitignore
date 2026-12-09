@@ -7,6 +7,7 @@ Thumbs.db
 
 /app
 /dist
+/build/web-ui
 /Development.provisionprofile
 
 # npm (this project uses yarn)

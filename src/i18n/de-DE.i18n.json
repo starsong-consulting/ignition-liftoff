@@ -672,6 +672,7 @@
       "clearStorageData": "Speicherdaten löschen",
       "copyCurrentUrl": "URL kopieren",
       "updateUiPreview": "UI-Vorschau aktualisieren",
+      "useBundledUi": "{{- appName}}-Oberfläche verwenden",
       "reloadClearingCache": "Neu laden erzwingen",
       "serverInfo": "Serverinformationen",
       "supportedVersionsInfo": "Informationen zu unterstützten Versionen",

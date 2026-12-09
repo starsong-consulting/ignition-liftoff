@@ -1,6 +1,13 @@
 {
   "files": ["app/**/*", "package.json"],
-  "extraResources": ["build/icon.ico", "servers.json"],
+  "extraResources": [
+    "build/icon.ico",
+    {
+      "from": "build/web-ui",
+      "to": "web-ui"
+    },
+    "servers.json"
+  ],
   "appId": "eu.starsong.ignition-liftoff",
   "protocols": [
     {

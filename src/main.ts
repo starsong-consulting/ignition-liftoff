@@ -78,6 +78,7 @@ import {
 } from './ui/main/rootWindow';
 import { startSecondaryWindowControlsHandler } from './ui/main/secondaryWindowControls';
 import { attachGuestWebContentsEvents } from './ui/main/serverView';
+import { setupBundledUi } from './ui/main/serverView/bundledUi';
 import { setupUiPreviewIpc } from './ui/main/serverView/uiPreview';
 import touchBar from './ui/main/touchBar';
 import trayIcon from './ui/main/trayIcon';
@@ -149,6 +150,8 @@ const start = async (): Promise<void> => {
   const localStorage = await exportLocalStorage();
   await mergePersistableValues(localStorage);
   await setupServers(localStorage);
+  // Before the root window exists, so no workspace loads the server's own UI first.
+  setupBundledUi();
 
   i18n.setUp();
   await i18n.wait();
