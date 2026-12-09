@@ -6,7 +6,7 @@
   "productName": "Ignition Liftoff",
   "name": "ignition-liftoff",
   "description": "Ignition Liftoff desktop client, based on the Rocket.Chat desktop app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "upstreamVersion": "4.19.0",
   "author": "Starsong Consulting",
   "copyright": "© 2016-2026, Rocket.Chat",
