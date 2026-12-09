@@ -1,175 +1,153 @@
-# Rocket.Chat Desktop App
+# Ignition Liftoff
 
-## Ignition Liftoff
+A desktop client for [Rocket.Chat](https://www.rocket.chat) that shows several rooms and threads side by side in panes. It is built on the Rocket.Chat desktop app and ships its own copy of the Rocket.Chat web client with a pane workspace added.
 
-This branch builds Ignition Liftoff, a rebranded copy of the Rocket.Chat desktop app. It installs next to the stock app (own app ID, user data folder and `ignition-liftoff://` links), never updates itself, and runs a bundled web UI in every workspace. A workspace's context menu switches between the bundled UI ("Restore server UI") and back ("Use Ignition Liftoff UI"). The choice is saved per workspace.
+![Four rooms in three panes](docs/images/panes.png)
 
-- Web UI: `yarn fetch-web-ui` copies the standalone client build (`index.html` and `bundle/`) into `build/web-ui`, which ships as `resources/web-ui`. It reads `../Rocket.Chat/apps/meteor/vite/dist` unless `WEB_UI_DIST` points elsewhere. `yarn build-mac`, `yarn build-linux` and `yarn build-win` run it first. For `yarn start`, run it once by hand.
-- Icons: replace `build/icon-source.svg` and run `yarn build-icons` (needs `rsvg-convert` from librsvg). It rewrites the app, installer, AppX, tray and DMG artwork. Do not run `yarn build-assets`, which writes the Rocket.Chat artwork back.
-- macOS packages are ad-hoc signed and not notarized.
+It works with Rocket.Chat servers running **version 8.9 or newer**. The bundled client is based on Rocket.Chat 9.0.
 
+Ignition Liftoff installs next to the stock Rocket.Chat app. It has its own app ID, settings folder and `ignition-liftoff://` links, and it never updates itself.
 
-[![Latest release](https://img.shields.io/github/v/release/RocketChat/Rocket.Chat.Electron)](https://github.com/RocketChat/Rocket.Chat.Electron/releases/latest)
-[![Total downloads](https://img.shields.io/github/downloads/RocketChat/Rocket.Chat.Electron/total.svg)](https://github.com/RocketChat/Rocket.Chat.Electron/releases)
-![Dependencies](https://img.shields.io/librariesio/github/RocketChat/Rocket.Chat.Electron)
-[![License](https://img.shields.io/github/license/RocketChat/Rocket.Chat.Electron.svg)](LICENSE)
+## Download
 
-The official desktop app for [Rocket.Chat](https://www.rocket.chat) on Windows, macOS, and Linux, built with [Electron](https://www.electronjs.org/).
+Get the latest build from [Releases](https://github.com/starsong-consulting/ignition-liftoff/releases/latest).
 
-The desktop app gives you everything in the Rocket.Chat web client, plus:
+| Platform | Files                                                       |
+| -------- | ----------------------------------------------------------- |
+| macOS    | `.dmg` or `.zip`, for Apple silicon (arm64) and Intel (x64) |
+| Windows  | Installer (`.exe`) or portable `.zip`                       |
+| Linux    | `.AppImage` (x64)                                           |
 
-- **Multiple workspaces in one window:** Add all your Rocket.Chat workspaces to the sidebar and switch between them.
-- **Native notifications:** Get system notifications with inline quick reply on Windows and macOS.
-- **Runs in the background:** Keep the app in the system tray or minimized so you never miss a message.
-- **Built-in video call window:** Open calls in an app window instead of a browser tab.
-- **Centrally managed settings:** IT teams can preset workspaces, lock settings, and install silently at scale.
+The builds are not signed yet:
 
-![Rocket.Chat Desktop App](https://user-images.githubusercontent.com/2263066/91490997-c0bd0c80-e889-11ea-92c7-2cbcc3aabc98.png)
+- **macOS:** after moving the app to Applications, run `xattr -dr com.apple.quarantine "/Applications/Ignition Liftoff.app"` once, or macOS reports it as damaged.
+- **Windows:** SmartScreen warns about an unknown publisher. Choose **More info**, then **Run anyway**.
 
-## Contents
+## Panes
 
-- [Download and install](#download-and-install)
-- [Configure the app for your organization](#configure-the-app-for-your-organization)
-- [Develop](#develop)
-- [Branches and releases](#branches-and-releases)
-- [Contribute](#contribute)
-- [Get help](#get-help)
-- [License](#license)
+Every room you open lives in a pane. A pane has a tab bar, and each tab is a room or a thread. Panes sit next to or above each other. Resize them by dragging the line between them, or focus the line and use the arrow keys.
 
-## Download and install
+The pane with focus has a blue line on its active tab, and the address and keyboard shortcuts follow that pane. Tabs show unread counts, and the count turns red when you are mentioned.
 
-Get the app from your platform's store:
+The layout is saved per user, so it comes back after a restart.
 
-<p>
-  <a href="https://apps.microsoft.com/detail/9nblggh52jv6"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft Store" height="50"/></a>&nbsp;&nbsp;<a href="https://apps.apple.com/app/rocket-chat/id1086818840"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-mac-app-store/black/en-us" alt="Download on the Mac App Store" height="50"/></a>&nbsp;&nbsp;<a href="https://snapcraft.io/rocketchat-desktop"><img src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" alt="Get it from the Snap Store" height="50"/></a>
-</p>
+### Opening rooms
 
-You can also download an installer from the [latest release](https://github.com/RocketChat/Rocket.Chat.Electron/releases/latest).
+You choose where a room goes when you click it in the sidebar or follow a link to it. Open the **⋮** menu of any pane and pick a mode under **Open rooms**:
 
-| Platform | Minimum version            | Architectures                   | Formats                          |
-| -------- | -------------------------- | ------------------------------- | -------------------------------- |
-| Windows  | 10                         | x64, ia32, arm64                | NSIS (.exe), MSI                 |
-| macOS    | 12 (Monterey)              | Universal (x64 + Apple Silicon) | DMG, PKG, ZIP                    |
-| Linux    | Ubuntu 22.04 or equivalent | x64                             | AppImage, deb, rpm, snap, tar.gz |
+- **As a new tab** (default): adds the room as a tab of the focused pane.
+- **In a new pane**: opens it in a new pane to the right of the focused one.
+- **In place of the current room**: replaces the room the focused pane shows, like the stock client.
 
-For step-by-step instructions, see [Install desktop and mobile apps](https://docs.rocket.chat/docs/desktop-mobile-apps).
+A room that is already open just gets focus.
 
-### Silent installation
+![The pane menu with the open modes](docs/images/pane-menu.png)
 
-To deploy the app across many machines without user prompts, use the NSIS or MSI installer on Windows, the PKG installer on macOS, or the deb package on Linux. For example, on Windows:
+### Drag and drop
 
-```sh
-rocketchat-<version>-win.exe /S /allusers /disableAutoUpdates
-```
+Drag a room from the sidebar, a tab, a room's header or a **View thread** button, and drop it:
 
-For every installer option, see [Silent installation for desktop app](https://docs.rocket.chat/docs/desktop-mobile-apps#silent-installation-for-desktop-app).
+- on a pane's tab bar or the middle of a pane, to add it as a tab there
+- near one side of a pane, to split that pane and put the room on that side
+- on the line between two panes, to put it in a new pane between them
+- on the outer edge of the workspace, to give it a pane along that whole edge
 
-## Configure the app for your organization
+A highlight shows where the room lands before you let go.
 
-Admins can control how the app behaves on every device with two JSON files:
+![Dropping a room on the right side of a pane](docs/images/drag-to-split.png)
 
-- **`servers.json`:** Presets the workspaces that appear in the sidebar the first time a user opens the app. When you bundle it with the installer, users skip the **Connect to server** screen and go straight to the login screen.
-- **`overridden-settings.json`:** Enforces settings such as disabling auto-update, hiding the tray icon, or turning off quick reply in notifications. Set `"isContextMenuEnabled": false` to turn off the native right-click menu in workspaces. Users cannot change that setting in the **View** menu. Combine `"isAddNewServersEnabled": false` with `servers.json` to stop users from adding workspaces. The app reads `servers.json` only when the sidebar has no workspaces, and it does not remove workspaces that users already have.
+### Threads
 
-For file locations on each operating system and the full list of settings, see [Preset workspaces](https://docs.rocket.chat/docs/desktop-mobile-apps#preset-workspaces-in-rocketchat-desktop) and [Override settings](https://docs.rocket.chat/docs/desktop-mobile-apps#override-settings-in-rocketchat-desktop).
+A thread can have a pane of its own. Choose **Open thread in new pane** in a message's **⋯** menu, use the expand button in the thread panel, or drag the **View thread** button into the workspace.
+
+![A thread next to its room](docs/images/thread-pane.png)
+
+### Arranging panes
+
+The buttons above your name in the sidebar arrange every open room at once:
+
+- **Columns**, **Rows** and **Grid** give each room its own pane.
+- **Tabs** gathers every room into one pane.
+- **Equalize** makes all panes the same size.
+
+The same options are in each pane's **⋮** menu, along with moving the current tab into a new pane on the right or below.
+
+When the window is too small for every pane to stay at least 320 by 220 pixels, the panes that do not fit fold into tabs. They unfold again when there is room.
+
+![The same layout in the dark theme](docs/images/panes-dark.png)
+
+## Logging in with SSO
+
+Some login methods finish in your web browser, which then sends you back to the desktop app through a `rocketchat://` link. Ignition Liftoff registers for these links when it starts. If you also use the stock Rocket.Chat app, whichever of the two started last receives the link, so start Ignition Liftoff again before you log in.
+
+## Server UI
+
+A workspace's context menu in the server list switches between the bundled client (**Use Ignition Liftoff UI**) and the server's own client (**Restore server UI**). The choice is saved per workspace.
 
 ## Develop
 
-### Prerequisites
+Ignition Liftoff has two parts:
 
-- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- [Node.js](https://nodejs.org) 22.0.0 or later
-- [Yarn](https://yarnpkg.com/). The repository includes its own Yarn 4 release in `.yarn/releases`, and any recent Yarn install runs that release.
+- the web client with panes, a fork of Rocket.Chat at [teal-bauer/Rocket.Chat-panes](https://github.com/teal-bauer/Rocket.Chat-panes) (branch `panes-spike`)
+- this desktop app, a fork of [Rocket.Chat.Electron](https://github.com/RocketChat/Rocket.Chat.Electron)
 
-On Linux, you also need these system packages:
+`web-ui.ref` pins the web client commit that a build ships.
+
+### Setup
+
+You need Git, Node.js 24 and a recent Yarn; each repository brings its own Yarn release. Linux also needs `build-essential` and `libxss-dev`.
 
 ```sh
-# Ubuntu/Debian
-sudo apt install build-essential libxss-dev
-
-# Fedora/RHEL
-sudo dnf install libX11-devel libXScrnSaver-devel gcc-c++
+git clone https://github.com/teal-bauer/Rocket.Chat-panes.git Rocket.Chat
+git clone https://github.com/starsong-consulting/ignition-liftoff.git
 ```
 
-### Quick start
+Build the web client. `ci/build-web-ui.sh` does the same at the pinned commit.
 
 ```sh
-git clone https://github.com/RocketChat/Rocket.Chat.Electron.git
-cd Rocket.Chat.Electron
+cd Rocket.Chat
+git checkout panes-spike
+yarn install
+yarn turbo run build --filter='@rocket.chat/meteor^...'
+cd apps/meteor && yarn build:vite
+```
+
+Then run the desktop app:
+
+```sh
+cd ignition-liftoff
 yarn
+yarn fetch-web-ui   # copies ../Rocket.Chat/apps/meteor/vite/dist, or $WEB_UI_DIST
 yarn start
 ```
 
-`yarn start` builds the app and watches for changes.
-
-### Project structure
-
-The app is written in TypeScript. The source lives in `src`, and the build compiles it into `app`, which then contains the full, runnable application.
-
-The build uses the [Rollup](https://rollupjs.org/) bundler and has three entry points:
-
-| File                | Runs in                  | Purpose                                                              |
-| ------------------- | ------------------------ | -------------------------------------------------------------------- |
-| `src/main.ts`       | Electron main process    | Orchestrates the whole application.                                  |
-| `src/rootWindow.ts` | Root window              | Renders the UI of the app's main window.                             |
-| `src/preload.ts`    | Privileged preload layer | Connects the app to the webviews that render the Rocket.Chat client. |
-
-> [!IMPORTANT]
-> Only modules listed in `dependencies` in `package.json` are included in the distributable app. Put build and test tools in `devDependencies`.
-
-### Lint and test
+To work on the web client alone, run its Vite dev server against a Rocket.Chat server and open http://localhost:3000 in a browser:
 
 ```sh
-yarn lint   # ESLint and TypeScript checks
-yarn test   # Unit tests
+cd Rocket.Chat/apps/meteor
+RC_SERVER_URL=https://your.server yarn vite --config vite/vite.config.mts
 ```
 
-Tests use [Jest](https://jestjs.io/) with the [Jest Electron runner](https://github.com/kayahr/jest-electron-runner). The name and location of a spec decide which Jest project runs it (`testMatch` in `jest.config.js`):
+### Packages
 
-- Main-process specs live under `src/<module>/main/`, or are named `src/<module>/main.spec.ts`.
-- Renderer specs live in a nested folder such as `src/<module>/<subfolder>/`, or are named `src/<module>/renderer.spec.ts(x)`.
+`yarn build-mac`, `yarn build-win` and `yarn build-linux` build the packages into `dist/`. Each first copies the web client in with `yarn fetch-web-ui`.
 
-Jest does not find a spec placed directly in `src/<module>/` with any other name. To check that Jest finds a new spec, run `yarn test --listTests --runTestsByPath <file>`.
+Icons come from `build/icon-source.svg` and `build/tray-source.svg`. After changing them, run `yarn build-icons`, which needs `rsvg-convert` from librsvg. Do not run `yarn build-assets`, which writes the Rocket.Chat artwork back.
 
-### Package the app
+### CI and releases
 
-```sh
-yarn build
-yarn release
-```
+`.github/workflows/build.yml` runs on every push to `ignition-liftoff` and on `v*` tags:
 
-`yarn build` compiles the current source into `app`. Run it first, because `yarn release` packages `app` as it is, and `yarn install` deletes `app`. `yarn release` then packages the app for the operating system you run it on, for the x64 architecture, and writes the installers to `dist`. Packaging is handled by [electron-builder](https://github.com/electron-userland/electron-builder). See its [configuration options](https://www.electron.build/configuration) to customize the output.
+1. A self-hosted Mac runner builds the web client at `web-ui.ref`. It keeps its checkout between runs, so later builds are incremental.
+2. The same runner builds the macOS app. GitHub-hosted runners build Windows and Linux from the same web client build.
+3. For a tag, the workflow publishes a GitHub release with every package and `docs/releases/<tag>.md` as the notes.
 
-## Branches and releases
+To release, bump `version` in `package.json`, add the notes file and push a tag such as `v0.2.0`.
 
-- Pull requests target `dev`, the default branch.
-- `master` holds only released code. Its tip is always the latest stable release.
-- `release/X.Y.x` branches carry patch releases for a shipped version and merge into `master` after each patch.
+The Mac build signs and notarizes once the runner's login keychain has a `Developer ID Application: Starsong GmbH` certificate and a notarytool profile named `ignition-liftoff` (`xcrun notarytool store-credentials ignition-liftoff`). Until then it is ad-hoc signed.
 
-Releases are tag-driven. Pushing a semver tag triggers CI to build every platform and create a draft GitHub release, which a maintainer reviews and publishes.
-
-- [Development and release flow](docs/development-and-release-flow.md): The branch model, versioning, and CI/CD.
-- [Release process](docs/release-process.md): The exact commands for alpha, stable, and patch releases.
-
-## Contribute
-
-We welcome contributions. Before you open a pull request:
-
-1. Read the [contribution guidelines](.github/CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
-2. For a new feature or a larger change, open an issue first so we can discuss it.
-3. Run `yarn lint` and `yarn test`, and make sure both pass.
-
-**Found a bug?** [Open an issue](https://github.com/RocketChat/Rocket.Chat.Electron/issues) with your app version, operating system, and steps to reproduce it.
-
-**Found a security issue?** Don't open a public issue. Email security@rocket.chat instead. See [SECURITY.md](SECURITY.md).
-
-## Get help
-
-- **Documentation:** [Rocket.Chat docs](https://docs.rocket.chat) and [developer guides](https://developer.rocket.chat/docs/desktop-app)
-- **Community:** Ask in [#support](https://open.rocket.chat/channel/support) on our community server or on the [forums](https://forums.rocket.chat)
-- **Customers:** Contact the [support desk](https://desk.rocket.chat)
-- **Main project:** [RocketChat/Rocket.Chat](https://github.com/RocketChat/Rocket.Chat)
+The workflow has no pull request trigger, because the Mac runner must not run code from forks.
 
 ## License
 
-Released under the [MIT license](LICENSE).
+MIT, like Rocket.Chat and the Rocket.Chat desktop app. See [LICENSE](LICENSE).
