@@ -112,7 +112,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDefinition[] = [
     settingKeys: [
       'dialog.about.updateChannel.label',
       'settings.options.hardwareAcceleration',
-      'settings.options.report',
       'settings.options.verboseOutlookLogging',
       'settings.options.detailedEventsLogging',
       'settings.options.debugLogging',

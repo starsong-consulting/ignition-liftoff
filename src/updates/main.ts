@@ -152,11 +152,9 @@ const loadConfiguration = async (): Promise<UpdateConfiguration> => {
       isVideoCallScreenCaptureFallbackEnabled,
       updateChannel,
     }: RootState) => ({
-      isUpdatingAllowed:
-        (process.platform === 'linux' && !!process.env.APPIMAGE) ||
-        (process.platform === 'win32' && !process.windowsStore) ||
-        (process.platform === 'darwin' && !process.mas),
-      updateStore: detectUpdateStore(),
+      // Rocket.Chat's update feeds and store listings would replace this build with stock Rocket.Chat.
+      isUpdatingAllowed: false,
+      updateStore: null,
       isEachUpdatesSettingConfigurable: true,
       isUpdatingEnabled,
       doCheckForUpdatesOnStartup,

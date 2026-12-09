@@ -539,9 +539,8 @@ export default [
     plugins: [
       json(),
       replace({
-        'process.env.BUGSNAG_API_KEY': JSON.stringify(
-          process.env.BUGSNAG_API_KEY
-        ),
+        // No error reporting: the Rocket.Chat Bugsnag project is not ours.
+        'process.env.BUGSNAG_API_KEY': 'undefined',
         'process.env.NODE_ENV': JSON.stringify(NODE_ENV),
         'preventAssignment': true,
       }),
@@ -569,9 +568,8 @@ export default [
     plugins: [
       json(),
       replace({
-        'process.env.BUGSNAG_API_KEY': JSON.stringify(
-          process.env.BUGSNAG_API_KEY
-        ),
+        // No error reporting: the Rocket.Chat Bugsnag project is not ours.
+        'process.env.BUGSNAG_API_KEY': 'undefined',
         'process.env.NODE_ENV': JSON.stringify(NODE_ENV),
         'preventAssignment': true,
       }),
@@ -635,9 +633,8 @@ export default [
       downloadSupportedVersions(),
       json(),
       replace({
-        'process.env.BUGSNAG_API_KEY': JSON.stringify(
-          process.env.BUGSNAG_API_KEY
-        ),
+        // No error reporting: the Rocket.Chat Bugsnag project is not ours.
+        'process.env.BUGSNAG_API_KEY': 'undefined',
         'process.env.NODE_ENV': JSON.stringify(NODE_ENV),
         'preventAssignment': true,
       }),
