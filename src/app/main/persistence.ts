@@ -1,6 +1,6 @@
-import { app } from 'electron';
 import ElectronStore from 'electron-store';
 
+import packageJson from '../../../package.json';
 import { loggers } from '../../logging/scopes';
 import type { PersistableValues } from '../PersistableValues';
 import { migrations } from '../PersistableValues';
@@ -102,7 +102,8 @@ const createElectronStore = (): ElectronStore<PersistableValues> =>
         },
       ])
     ),
-    projectVersion: app.getVersion(),
+    // Migrations are keyed by Rocket.Chat Desktop versions, so they follow the upstream release this build is based on.
+    projectVersion: packageJson.upstreamVersion,
     configFileMode: 0o666,
   } as ElectronStore.Options<PersistableValues>);
 
