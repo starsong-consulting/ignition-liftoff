@@ -52,7 +52,7 @@ Drag a room from the sidebar, a tab, a room's header or a **View thread** button
 - on the line between two panes, to put it in a new pane between them
 - on the outer edge of the workspace, to give it a pane along that whole edge
 
-A highlight shows where the room lands before you let go.
+A highlight shows where the room lands before you let go. To move a pane with all its tabs, drag the empty part of its tab bar.
 
 ![Dropping a room on the right side of a pane](docs/images/drag-to-split.png)
 
@@ -64,13 +64,18 @@ A thread can have a pane of its own. Choose **Open thread in new pane** in a mes
 
 ### Arranging panes
 
-The buttons above your name in the sidebar arrange every open room at once:
+The buttons above your name in the sidebar arrange the open panes:
 
-- **Columns**, **Rows** and **Grid** give each room its own pane.
+- **Columns**, **Rows** and **Grid** lay the panes out side by side, above each other or in a grid. Each pane keeps its tabs. With only one pane, every room gets a pane of its own.
 - **Tabs** gathers every room into one pane.
-- **Equalize** makes all panes the same size.
 
-The same options are in each pane's **⋮** menu, along with moving the current tab into a new pane on the right or below.
+The **⋮** button next to them has more layouts:
+
+- **Focused pane large, others beside** gives the focused pane the left 60% and stacks the others on the right.
+- **One pane per room** splits every tab out into its own pane, in a grid.
+- **Equalize pane sizes**, **Equal column widths** and **Equal row heights** even out the sizes without changing the layout.
+
+In a narrow sidebar, all of these sit behind a single button. Each pane's **⋮** menu has the common layouts too, along with moving the current tab into a new pane on the right or below.
 
 When the window is too small for every pane to stay at least 320 by 220 pixels, the panes that do not fit fold into tabs. They unfold again when there is room.
 
