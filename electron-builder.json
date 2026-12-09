@@ -13,6 +13,10 @@
     {
       "name": "Ignition Liftoff",
       "schemes": ["ignition-liftoff"]
+    },
+    {
+      "name": "Rocket.Chat links",
+      "schemes": ["rocketchat"]
     }
   ],
   "afterPack": "./build/afterPack.js",

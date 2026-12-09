@@ -36,8 +36,11 @@ export { parseTelephonyLink } from '../telephony/links';
 const pendingOpenUrls: string[] = [];
 let isOpenUrlProcessingReady = false;
 
+// rocketchat: as well as our own scheme, because Rocket.Chat servers hand logins done in the browser back as rocketchat://auth links.
 const isDefinedProtocol = (parsedUrl: URL): boolean =>
-  parsedUrl.protocol === `${electronBuilderJsonInformation.protocol}:`;
+  [electronBuilderJsonInformation.protocol, 'rocketchat'].some(
+    (scheme) => parsedUrl.protocol === `${scheme}:`
+  );
 
 const isGoUrlShortener = (parsedUrl: URL): boolean =>
   parsedUrl.protocol === 'https:' &&
