@@ -4,6 +4,8 @@ A desktop client for [Rocket.Chat](https://www.rocket.chat) that shows several r
 
 ![Four rooms in three panes](docs/images/panes.png)
 
+Website, with a demo video and a usage guide: https://starsong-consulting.github.io/ignition-liftoff/
+
 It works with Rocket.Chat servers running **version 8.9 or newer**. The bundled client is based on Rocket.Chat 9.0.
 
 Ignition Liftoff installs next to the stock Rocket.Chat app. It has its own app ID, settings folder and `ignition-liftoff://` links, and it never updates itself.
