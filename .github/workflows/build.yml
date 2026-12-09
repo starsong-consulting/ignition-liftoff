@@ -1,0 +1,135 @@
+name: Build
+
+# No pull_request trigger: the macOS jobs run on a self-hosted machine, which must never run code from forks.
+on:
+  push:
+    branches: [ignition-liftoff]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-ui:
+    name: Web UI
+    runs-on: [self-hosted, macOS, ARM64, ignition-liftoff]
+    env:
+      PATH: /opt/homebrew/opt/node@24/bin:/usr/bin:/bin:/usr/sbin:/sbin
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the panes web client
+        run: |
+          dist=$(./ci/build-web-ui.sh)
+          tar -czf web-ui.tgz -C "$dist" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-ui
+          path: web-ui.tgz
+          retention-days: 7
+
+  mac:
+    name: macOS
+    needs: web-ui
+    runs-on: [self-hosted, macOS, ARM64, ignition-liftoff]
+    env:
+      PATH: /opt/homebrew/opt/node@24/bin:/usr/bin:/bin:/usr/sbin:/sbin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-ui
+      - run: mkdir -p "$RUNNER_TEMP/web-ui" && tar -xzf web-ui.tgz -C "$RUNNER_TEMP/web-ui"
+      - run: node .yarn/releases/yarn-4.6.0.cjs install --immutable
+      - name: Build
+        env:
+          WEB_UI_DIST: ${{ runner.temp }}/web-ui
+        run: |
+          node .yarn/releases/yarn-4.6.0.cjs fetch-web-ui
+          NODE_ENV=production node .yarn/releases/yarn-4.6.0.cjs build
+          # Signs and notarizes once the Developer ID certificate and the notarytool profile are on this machine.
+          if security find-identity -v -p codesigning | grep -q 'Developer ID Application: Starsong GmbH'; then
+            export APPLE_KEYCHAIN_PROFILE=ignition-liftoff
+            set -- -c.mac.identity='Starsong GmbH (Q9KU6V8M78)' -c.mac.hardenedRuntime=true -c.mac.notarize=true
+          else
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+          fi
+          node .yarn/releases/yarn-4.6.0.cjs electron-builder --publish never --mac --arm64 --x64 "$@"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: |
+            dist/*.dmg
+            dist/*-mac-*.zip
+
+  linux:
+    name: Linux
+    needs: web-ui
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-ui
+      - run: mkdir -p "$RUNNER_TEMP/web-ui" && tar -xzf web-ui.tgz -C "$RUNNER_TEMP/web-ui"
+      - run: yarn install --immutable
+      - run: yarn build-linux
+        env:
+          WEB_UI_DIST: ${{ runner.temp }}/web-ui
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/*.AppImage
+
+  windows:
+    name: Windows
+    needs: web-ui
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-ui
+      - shell: bash
+        run: mkdir -p "$RUNNER_TEMP/web-ui" && tar -xzf web-ui.tgz -C "$RUNNER_TEMP/web-ui"
+      - run: yarn install --immutable
+      - run: yarn build-win
+        env:
+          WEB_UI_DIST: ${{ runner.temp }}/web-ui
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/*.exe
+            dist/*-win-*.zip
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [mac, linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf artifacts/web-ui
+          gh release create "$GITHUB_REF_NAME" --title "Ignition Liftoff ${GITHUB_REF_NAME#v}" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md" artifacts/*/*
