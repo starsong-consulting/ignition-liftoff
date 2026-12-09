@@ -5,6 +5,8 @@ on:
   push:
     branches: [ignition-liftoff]
     tags: ['v*']
+    # The landing page and its demo tooling do not change the app.
+    paths-ignore: ['site/**', 'scripts/demo/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
