@@ -19,7 +19,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "Neustart erforderlich",
-      "message": "Rocket.Chat muss neu gestartet werden, um die Fenstertransparenz zu ändern. Jetzt neu starten? Wenn Sie abbrechen, wird Ihre vorherige Einstellung wiederhergestellt.",
+      "message": "Ignition Liftoff muss neu gestartet werden, um die Fenstertransparenz zu ändern. Jetzt neu starten? Wenn Sie abbrechen, wird Ihre vorherige Einstellung wiederhergestellt.",
       "restartNow": "Jetzt neu starten",
       "cancel": "Abbrechen"
     },
@@ -97,7 +97,7 @@
     },
     "update": {
       "announcement": "Neue Aktualisierung verfügbar",
-      "message": "Eine neue Version der Rocket.Chat Desktop App ist verfügbar!",
+      "message": "Eine neue Version der Ignition Liftoff Desktop App ist verfügbar!",
       "currentVersion": "Aktuelle Version",
       "newVersion": "Neue Version",
       "install": "Update installieren",
@@ -432,7 +432,7 @@
       },
       "telephony": {
         "title": "Telefonie",
-        "description": "Rocket.Chat übernimmt Tastenkombinationen für Telefonanrufe sowie tel:- und callto:-Links. Deaktiviere diese Option, um die Tastenkombination auszuschalten, Klicks auf Telefonlinks zu ignorieren und die folgenden Einstellungen auszublenden."
+        "description": "Ignition Liftoff übernimmt Tastenkombinationen für Telefonanrufe sowie tel:- und callto:-Links. Deaktiviere diese Option, um die Tastenkombination auszuschalten, Klicks auf Telefonlinks zu ignorieren und die folgenden Einstellungen auszublenden."
       },
       "telephonyServer": {
         "title": "Arbeitsbereich für Telefonie",
@@ -441,13 +441,13 @@
       },
       "telephonyShortcut": {
         "title": "Globale Tastenkombination für Anrufe",
-        "description": "Drücke diese Tastenkombination in einer beliebigen App, um Rocket.Chat in den Vordergrund zu holen und das Wählfeld zu öffnen. Wenn sich eine Telefonnummer in deiner Zwischenablage befindet, wird sie vorausgefüllt.",
+        "description": "Drücke diese Tastenkombination in einer beliebigen App, um Ignition Liftoff in den Vordergrund zu holen und das Wählfeld zu öffnen. Wenn sich eine Telefonnummer in deiner Zwischenablage befindet, wird sie vorausgefüllt.",
         "placeholder": "Nicht festgelegt — klicke auf Speichern, um sie aufzuzeichnen",
         "capturePlaceholder": "Tastenkombination drücken…",
         "save": "Speichern",
         "clear": "Löschen",
         "registered": "Tastenkombination registriert",
-        "reservedByApp": "{{accelerator}} wird bereits von Rocket.Chat verwendet. Wähle eine andere Kombination.",
+        "reservedByApp": "{{accelerator}} wird bereits von Ignition Liftoff verwendet. Wähle eine andere Kombination.",
         "reservedByOS": "{{accelerator}} ist für dein Betriebssystem reserviert. Wähle eine andere Kombination."
       },
       "clearPermittedScreenCaptureServers": {
@@ -775,7 +775,7 @@
     "permissionDenied": "Bildschirmaufnahme-Berechtigung verweigert",
     "permissionRequired": "Die Bildschirmaufnahme-Berechtigung ist erforderlich, um Ihren Bildschirm zu teilen.",
     "permissionInstructions": "Bitte aktivieren Sie diese in den Systemeinstellungen und versuchen Sie es erneut.",
-    "permissionAlreadyOnHint": "Bereits aktiviert? Wähle Rocket.Chat in dieser Liste aus, entferne es mit der Minus-Taste (−) und beende Rocket.Chat und öffne es erneut. Teile dann deinen Bildschirm noch einmal und erlaube den Zugriff, wenn macOS danach fragt.",
+    "permissionAlreadyOnHint": "Bereits aktiviert? Wähle Ignition Liftoff in dieser Liste aus, entferne es mit der Minus-Taste (−) und beende Ignition Liftoff und öffne es erneut. Teile dann deinen Bildschirm noch einmal und erlaube den Zugriff, wenn macOS danach fragt.",
     "openSystemPreferences": "Systemeinstellungen öffnen",
     "title": "Bildschirm teilen",
     "entireScreen": "Ihr gesamter Bildschirm",
@@ -972,17 +972,17 @@
   },
   "telephony": {
     "defaultHandlerPrompt": {
-      "title": "Rocket.Chat öffnet jetzt Telefonlinks",
-      "body": "tel:- und callto:-Links aus deinem Browser oder anderen Apps können jetzt Rocket.Chat öffnen.",
-      "bodyWindows": "Windows benötigt noch deine Bestätigung. Tippe auf der Seite „Standard-Apps“ auf jeden Linktyp (tel und callto) und wähle Rocket.Chat aus. Das musst du einmal pro Linktyp tun, denn Windows verhindert, dass Apps dies selbst festlegen.",
-      "bodyLinux": "Andere Apps beanspruchen auf deinem System möglicherweise noch Telefonlinks. Öffne die Standardanwendungen und lege Rocket.Chat für tel: und callto: fest, um den Vorgang abzuschließen.",
-      "openSettingsWindows": "Standard-Apps für Rocket.Chat öffnen",
+      "title": "Ignition Liftoff öffnet jetzt Telefonlinks",
+      "body": "tel:- und callto:-Links aus deinem Browser oder anderen Apps können jetzt Ignition Liftoff öffnen.",
+      "bodyWindows": "Windows benötigt noch deine Bestätigung. Tippe auf der Seite „Standard-Apps“ auf jeden Linktyp (tel und callto) und wähle Ignition Liftoff aus. Das musst du einmal pro Linktyp tun, denn Windows verhindert, dass Apps dies selbst festlegen.",
+      "bodyLinux": "Andere Apps beanspruchen auf deinem System möglicherweise noch Telefonlinks. Öffne die Standardanwendungen und lege Ignition Liftoff für tel: und callto: fest, um den Vorgang abzuschließen.",
+      "openSettingsWindows": "Standard-Apps für Ignition Liftoff öffnen",
       "openSettingsLinux": "Standardanwendungen öffnen",
       "dismiss": "Verstanden"
     },
     "diagnostics": {
       "title": "Diagnose der Telefonlink-Verarbeitung",
-      "subtitle": "Prüfe, ob dein System tel:- und callto:-Links an Rocket.Chat weiterleitet.",
+      "subtitle": "Prüfe, ob dein System tel:- und callto:-Links an Ignition Liftoff weiterleitet.",
       "refresh": "Aktualisieren",
       "copy": "Diagnose kopieren",
       "copied": "Kopiert",
@@ -1003,17 +1003,17 @@
         "unknown": "Unbekannt"
       },
       "checks": {
-        "isDefault.tel": "Systemstandard für Click-to-Call (tel:): Rocket.Chat",
-        "isDefault.callto": "Systemstandard für Click-to-Conference (callto:): Rocket.Chat",
-        "windows.registeredApp": "Rocket.Chat ist in den registrierten Anwendungen von Windows aufgeführt",
-        "windows.capabilities.tel": "Windows-Capabilities ordnen Click-to-Call (tel:) Rocket.Chat zu",
-        "windows.capabilities.callto": "Windows-Capabilities ordnen Click-to-Conference (callto:) Rocket.Chat zu",
-        "windows.progid.tel": "Windows-ProgID für Click-to-Call (tel:) startet Rocket.Chat",
-        "windows.progid.callto": "Windows-ProgID für Click-to-Conference (callto:) startet Rocket.Chat",
-        "darwin.handler.tel": "macOS bestätigt, dass Rocket.Chat Click-to-Call (tel:) verarbeitet",
-        "darwin.handler.callto": "macOS bestätigt, dass Rocket.Chat Click-to-Conference (callto:) verarbeitet",
-        "linux.xdg.tel": "Linux-xdg-mime leitet Click-to-Call (tel:) an Rocket.Chat weiter",
-        "linux.xdg.callto": "Linux-xdg-mime leitet Click-to-Conference (callto:) an Rocket.Chat weiter"
+        "isDefault.tel": "Systemstandard für Click-to-Call (tel:): Ignition Liftoff",
+        "isDefault.callto": "Systemstandard für Click-to-Conference (callto:): Ignition Liftoff",
+        "windows.registeredApp": "Ignition Liftoff ist in den registrierten Anwendungen von Windows aufgeführt",
+        "windows.capabilities.tel": "Windows-Capabilities ordnen Click-to-Call (tel:) Ignition Liftoff zu",
+        "windows.capabilities.callto": "Windows-Capabilities ordnen Click-to-Conference (callto:) Ignition Liftoff zu",
+        "windows.progid.tel": "Windows-ProgID für Click-to-Call (tel:) startet Ignition Liftoff",
+        "windows.progid.callto": "Windows-ProgID für Click-to-Conference (callto:) startet Ignition Liftoff",
+        "darwin.handler.tel": "macOS bestätigt, dass Ignition Liftoff Click-to-Call (tel:) verarbeitet",
+        "darwin.handler.callto": "macOS bestätigt, dass Ignition Liftoff Click-to-Conference (callto:) verarbeitet",
+        "linux.xdg.tel": "Linux-xdg-mime leitet Click-to-Call (tel:) an Ignition Liftoff weiter",
+        "linux.xdg.callto": "Linux-xdg-mime leitet Click-to-Conference (callto:) an Ignition Liftoff weiter"
       }
     }
   },

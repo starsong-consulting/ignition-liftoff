@@ -19,7 +19,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "Uudelleenkäynnistys vaaditaan",
-      "message": "Rocket.Chat on käynnistettävä uudelleen ikkunan läpinäkyvyyden muuttamiseksi. Käynnistetäänkö uudelleen nyt? Peruuttaminen palauttaa aiemman asetuksen.",
+      "message": "Ignition Liftoff on käynnistettävä uudelleen ikkunan läpinäkyvyyden muuttamiseksi. Käynnistetäänkö uudelleen nyt? Peruuttaminen palauttaa aiemman asetuksen.",
       "restartNow": "Käynnistä uudelleen nyt",
       "cancel": "Peruuta"
     },
@@ -78,7 +78,7 @@
     },
     "update": {
       "announcement": "Uusi päivitys on saatavilla",
-      "message": "Rocket.Chat-tietokonesovelluksen uusi versio on saatavilla!",
+      "message": "Ignition Liftoff-tietokonesovelluksen uusi versio on saatavilla!",
       "currentVersion": "Nykyinen versio",
       "newVersion": "Uusi versio",
       "install": "Asenna päivitys",
@@ -540,7 +540,7 @@
     "permissionDenied": "Näytön nauhoituslupa evätty",
     "permissionRequired": "Näytön nauhoituslupa vaaditaan näytön jakamiseen.",
     "permissionInstructions": "Ole hyvä ja ota se käyttöön järjestelmäasetuksissa ja yritä uudelleen.",
-    "permissionAlreadyOnHint": "Onko se jo päällä? Valitse Rocket.Chat luettelosta, poista se miinuspainikkeella (−) ja sulje ja avaa Rocket.Chat uudelleen. Jaa sitten näyttösi uudelleen ja salli käyttö, kun macOS kysyy.",
+    "permissionAlreadyOnHint": "Onko se jo päällä? Valitse Ignition Liftoff luettelosta, poista se miinuspainikkeella (−) ja sulje ja avaa Ignition Liftoff uudelleen. Jaa sitten näyttösi uudelleen ja salli käyttö, kun macOS kysyy.",
     "title": "Jaa näyttösi",
     "entireScreen": "Koko näyttösi",
     "applicationWindow": "Sovellusikkuna",

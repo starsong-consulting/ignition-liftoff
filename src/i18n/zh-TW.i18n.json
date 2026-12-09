@@ -18,7 +18,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "需要重新啟動",
-      "message": "變更視窗透明度需要重新啟動 Rocket.Chat。是否立即重新啟動？取消將還原先前的設定。",
+      "message": "變更視窗透明度需要重新啟動 Ignition Liftoff。是否立即重新啟動？取消將還原先前的設定。",
       "restartNow": "立即重新啟動",
       "cancel": "取消"
     },
@@ -58,7 +58,7 @@
     },
     "update": {
       "announcement": "有新的更新程式",
-      "message": "有新版本的 Rocket.Chat 桌面應用程式！",
+      "message": "有新版本的 Ignition Liftoff 桌面應用程式！",
       "currentVersion": "目前版本",
       "newVersion": "最新版本",
       "install": "安裝更新",
@@ -341,7 +341,7 @@
     "permissionDenied": "螢幕錄製權限被拒絕",
     "permissionRequired": "需要螢幕錄製權限才能共享您的螢幕。",
     "permissionInstructions": "請在系統偏好設定中啟用它，然後重試。",
-    "permissionAlreadyOnHint": "已經開啟？在該清單中選取 Rocket.Chat，用減號（−）按鈕將其移除，然後結束並重新開啟 Rocket.Chat。之後再次分享螢幕，並在 macOS 詢問時允許存取。",
+    "permissionAlreadyOnHint": "已經開啟？在該清單中選取 Ignition Liftoff，用減號（−）按鈕將其移除，然後結束並重新開啟 Ignition Liftoff。之後再次分享螢幕，並在 macOS 詢問時允許存取。",
     "title": "共享您的螢幕",
     "entireScreen": "您的整個螢幕",
     "applicationWindow": "應用程式視窗",

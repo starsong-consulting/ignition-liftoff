@@ -33,7 +33,7 @@ const commandLaunchesRocketChat = (command: string): boolean => {
   const normalizedCommand = command.toLowerCase();
   return (
     normalizedCommand.includes(process.execPath.toLowerCase()) ||
-    /(?:^|[\s"'])rocket\.chat(?:\.exe)?(?:$|[\s"'])/i.test(
+    /(?:^|[\s"'])ignition[ -]liftoff(?:\.exe)?(?:$|[\s"'])/i.test(
       command.replace(/\\/g, '/').split('/').pop() ?? command
     )
   );
@@ -43,8 +43,8 @@ const checkIsDefaultOnWindows = async (
   scheme: string
 ): Promise<TelephonyDiagnosticCheck> => {
   const id = `isDefault.${scheme}`;
-  const label = `${scheme}: is set to Rocket.Chat`;
-  const expected = `RocketChat.${scheme}`;
+  const label = `${scheme}: is set to Ignition Liftoff`;
+  const expected = `IgnitionLiftoff.${scheme}`;
   try {
     const progId = await queryWindowsUserChoiceProgId(scheme);
     if (progId === null) {
@@ -55,7 +55,7 @@ const checkIsDefaultOnWindows = async (
           label,
           status: 'pass',
           details:
-            'Windows has no UserChoice ProgId, but the effective protocol command launches Rocket.Chat.',
+            'Windows has no UserChoice ProgId, but the effective protocol command launches Ignition Liftoff.',
         };
       }
 
@@ -64,7 +64,7 @@ const checkIsDefaultOnWindows = async (
         label,
         status: 'fail',
         details:
-          'Windows has not been told which app to use for this link. Open default apps and pick Rocket.Chat.',
+          'Windows has not been told which app to use for this link. Open default apps and pick Ignition Liftoff.',
         action: OPEN_DEFAULT_APPS_SETTINGS_ACTION,
       };
     }
@@ -76,7 +76,7 @@ const checkIsDefaultOnWindows = async (
       details:
         progId === expected
           ? undefined
-          : `Currently handled by another app (${progId}). Open default apps to switch to Rocket.Chat.`,
+          : `Currently handled by another app (${progId}). Open default apps to switch to Ignition Liftoff.`,
       action:
         progId === expected ? undefined : OPEN_DEFAULT_APPS_SETTINGS_ACTION,
     };
@@ -98,7 +98,7 @@ const checkIsDefault = async (
   }
 
   const id = `isDefault.${scheme}`;
-  const label = `${scheme}: is set to Rocket.Chat`;
+  const label = `${scheme}: is set to Ignition Liftoff`;
   try {
     const isDefault = app.isDefaultProtocolClient(scheme);
     return {
@@ -174,12 +174,12 @@ const queryWindowsProtocolCommand = (scheme: string): Promise<string | null> =>
 const checkWindowsRegisteredApp =
   async (): Promise<TelephonyDiagnosticCheck> => {
     const id = 'windows.registeredApp';
-    const label = 'Windows: Rocket.Chat is in RegisteredApplications';
-    const expected = 'Software\\Rocket.Chat\\Capabilities';
+    const label = 'Windows: Ignition Liftoff is in RegisteredApplications';
+    const expected = 'Software\\Ignition Liftoff\\Capabilities';
     try {
       const value = await queryRegValue(
         'Software\\RegisteredApplications',
-        'Rocket.Chat'
+        'Ignition Liftoff'
       );
       if (value === null) {
         return {
@@ -216,7 +216,7 @@ const checkWindowsCapability = async (
   const label = `Windows: Capabilities URLAssociation for ${scheme}`;
   try {
     const value = await queryRegValue(
-      `Software\\Rocket.Chat\\Capabilities\\URLAssociations`,
+      `Software\\Ignition Liftoff\\Capabilities\\URLAssociations`,
       scheme
     );
     if (value === null) {
@@ -249,9 +249,9 @@ const checkWindowsCapability = async (
 const checkWindowsProgId = async (
   scheme: string
 ): Promise<TelephonyDiagnosticCheck> => {
-  const progId = `RocketChat.${scheme}`;
+  const progId = `IgnitionLiftoff.${scheme}`;
   const id = `windows.progid.${scheme}`;
-  const label = `Windows: ${progId} ProgID points at Rocket.Chat.exe`;
+  const label = `Windows: ${progId} ProgID points at Ignition Liftoff.exe`;
   try {
     const value = await queryRegValue(
       `Software\\Classes\\${progId}\\shell\\open\\command`,
@@ -285,7 +285,7 @@ const checkWindowsProgId = async (
 const getWindowsChecks = async (): Promise<TelephonyDiagnosticCheck[]> => {
   const capabilityChecks = await Promise.all(
     SCHEMES.map((scheme) => {
-      const progId = `RocketChat.${scheme}`;
+      const progId = `IgnitionLiftoff.${scheme}`;
       return checkWindowsCapability(scheme, progId);
     })
   );
@@ -312,12 +312,12 @@ const checkDarwinHandler = async (
   scheme: string
 ): Promise<TelephonyDiagnosticCheck> => {
   const id = `darwin.handler.${scheme}`;
-  const label = `macOS: ${scheme}:// handler reports Rocket.Chat`;
+  const label = `macOS: ${scheme}:// handler reports Ignition Liftoff`;
   try {
     const info = await app.getApplicationInfoForProtocol(`${scheme}:1`);
     // Compare bundle basenames so the check holds in dev (Electron.app ===
     // Electron.app, even across worktrees / sibling Electron installs) and in
-    // packaged builds (Rocket.Chat.app === Rocket.Chat.app). The intent is
+    // packaged builds (Ignition Liftoff.app === Ignition Liftoff.app). The intent is
     // "the registered handler IS the same bundle as the currently running app".
     const ourBundle = getBundleBasename(process.execPath);
     const theirBundle = getBundleBasename(info.path);
@@ -350,7 +350,7 @@ const checkLinuxXdg = async (
   scheme: string
 ): Promise<TelephonyDiagnosticCheck> => {
   const id = `linux.xdg.${scheme}`;
-  const label = `Linux: xdg-mime default for ${scheme} is Rocket.Chat`;
+  const label = `Linux: xdg-mime default for ${scheme} is Ignition Liftoff`;
   try {
     const { stdout } = await execFile('xdg-mime', [
       'query',
@@ -358,7 +358,9 @@ const checkLinuxXdg = async (
       `x-scheme-handler/${scheme}`,
     ]);
     const trimmed = stdout.trim();
-    const desktopIdLooksRocketChat = trimmed.toLowerCase().includes('rocket');
+    const desktopIdLooksRocketChat = trimmed
+      .toLowerCase()
+      .includes('ignition-liftoff');
     const desktopExec = desktopIdLooksRocketChat
       ? null
       : await readLinuxDesktopExec(trimmed);

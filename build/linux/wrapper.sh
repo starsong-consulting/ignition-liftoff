@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rocket.Chat Desktop - Linux Display Server Wrapper
+# Ignition Liftoff - Linux Display Server Wrapper
 # Ensures proper display server selection before Chromium initializes.
 # See docs/linux-wayland-bug-postmortem.md for technical details.
 
@@ -7,7 +7,7 @@ set -euo pipefail
 
 SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
 SCRIPT_DIR="$(dirname "$SCRIPT_PATH")"
-BINARY="$SCRIPT_DIR/rocketchat-desktop.bin"
+BINARY="$SCRIPT_DIR/ignition-liftoff.bin"
 
 EXTRA_ARGS=""
 

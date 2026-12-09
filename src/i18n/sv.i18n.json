@@ -19,7 +19,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "Omstart krävs",
-      "message": "Rocket.Chat måste startas om för att ändra fönstrets genomskinlighet. Starta om nu? Om du avbryter återställs din tidigare inställning.",
+      "message": "Ignition Liftoff måste startas om för att ändra fönstrets genomskinlighet. Starta om nu? Om du avbryter återställs din tidigare inställning.",
       "restartNow": "Starta om nu",
       "cancel": "Avbryt"
     },
@@ -87,7 +87,7 @@
     },
     "update": {
       "announcement": "En ny uppdatering finns tillgänglig",
-      "message": "En ny version av Rocket.Chat Desktop App är tillgänglig!",
+      "message": "En ny version av Ignition Liftoff Desktop App är tillgänglig!",
       "currentVersion": "Nuvarande version",
       "newVersion": "Ny version",
       "install": "Installera uppdatering",
@@ -605,7 +605,7 @@
     "permissionDenied": "Tillstånd för skärminspelning har nekats",
     "permissionRequired": "Tillstånd för skärminspelning krävs för att dela din skärm.",
     "permissionInstructions": "Aktivera det i dina systeminställningar och försök igen.",
-    "permissionAlreadyOnHint": "Är det redan aktiverat? Markera Rocket.Chat i listan, ta bort det med minusknappen (−) och avsluta och öppna Rocket.Chat igen. Dela sedan skärmen igen och tillåt åtkomst när macOS frågar.",
+    "permissionAlreadyOnHint": "Är det redan aktiverat? Markera Ignition Liftoff i listan, ta bort det med minusknappen (−) och avsluta och öppna Ignition Liftoff igen. Dela sedan skärmen igen och tillåt åtkomst när macOS frågar.",
     "title": "Dela din skärm",
     "entireScreen": "Hela skärmen",
     "applicationWindow": "Applikationsfönster",

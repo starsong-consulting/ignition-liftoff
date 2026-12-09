@@ -19,7 +19,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "Újraindítás szükséges",
-      "message": "A Rocket.Chat újraindítása szükséges az ablak átlátszóságának módosításához. Újraindítja most? Megszakítás esetén visszaáll a korábbi beállítás.",
+      "message": "A Ignition Liftoff újraindítása szükséges az ablak átlátszóságának módosításához. Újraindítja most? Megszakítás esetén visszaáll a korábbi beállítás.",
       "restartNow": "Újraindítás most",
       "cancel": "Mégse"
     },
@@ -87,7 +87,7 @@
     },
     "update": {
       "announcement": "Új frissítés érhető el",
-      "message": "Elérhető a Rocket.Chat asztali alkalmazás új verziója!",
+      "message": "Elérhető a Ignition Liftoff asztali alkalmazás új verziója!",
       "currentVersion": "Jelenlegi verzió",
       "newVersion": "Új verzió",
       "install": "Frissítés telepítése",
@@ -612,7 +612,7 @@
     "permissionDenied": "A képernyő-rögzítési engedély megtagadva",
     "permissionRequired": "Képernyő-rögzítési engedély szükséges a képernyő megosztásához.",
     "permissionInstructions": "Engedélyezze a rendszerbeállításokban, és próbálja meg újra.",
-    "permissionAlreadyOnHint": "Már be van kapcsolva? Jelölje ki a Rocket.Chat elemet a listában, távolítsa el a mínusz (−) gombbal, majd lépjen ki a Rocket.Chatből és nyissa meg újra. Ezután ossza meg újra a képernyőjét, és engedélyezze a hozzáférést, amikor a macOS rákérdez.",
+    "permissionAlreadyOnHint": "Már be van kapcsolva? Jelölje ki a Ignition Liftoff elemet a listában, távolítsa el a mínusz (−) gombbal, majd lépjen ki a Ignition Liftoffből és nyissa meg újra. Ezután ossza meg újra a képernyőjét, és engedélyezze a hozzáférést, amikor a macOS rákérdez.",
     "title": "Képernyő megosztása",
     "entireScreen": "Teljes képernyő",
     "applicationWindow": "Alkalmazásablak",

@@ -17,7 +17,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "Wymagane ponowne uruchomienie",
-      "message": "Aby zmienić przezroczystość okna, należy ponownie uruchomić Rocket.Chat. Uruchomić ponownie teraz? Anulowanie przywróci poprzednie ustawienie.",
+      "message": "Aby zmienić przezroczystość okna, należy ponownie uruchomić Ignition Liftoff. Uruchomić ponownie teraz? Anulowanie przywróci poprzednie ustawienie.",
       "restartNow": "Uruchom ponownie teraz",
       "cancel": "Anuluj"
     },
@@ -64,7 +64,7 @@
     },
     "update": {
       "announcement": "Nowa aktualizacja jest dostępna",
-      "message": "Nowa wersja aplikacji Rocket.Chat Desktop jest dostępna!",
+      "message": "Nowa wersja aplikacji Ignition Liftoff Desktop jest dostępna!",
       "currentVersion": "Bieżąca wersja",
       "newVersion": "Nowa wersja",
       "install": "Zainstaluj aktualizację",
@@ -407,7 +407,7 @@
     "permissionDenied": "Odmowa uprawnień do nagrywania ekranu",
     "permissionRequired": "Uprawnienie do nagrywania ekranu jest wymagane, aby udostępnić ekran.",
     "permissionInstructions": "Włącz je w preferencjach systemowych i spróbuj ponownie.",
-    "permissionAlreadyOnHint": "Już włączone? Zaznacz Rocket.Chat na tej liście, usuń go przyciskiem minus (−), a następnie zamknij i ponownie otwórz Rocket.Chat. Potem ponownie udostępnij ekran i zezwól na dostęp, gdy macOS o to poprosi.",
+    "permissionAlreadyOnHint": "Już włączone? Zaznacz Ignition Liftoff na tej liście, usuń go przyciskiem minus (−), a następnie zamknij i ponownie otwórz Ignition Liftoff. Potem ponownie udostępnij ekran i zezwól na dostęp, gdy macOS o to poprosi.",
     "title": "Udostępnij swój ekran",
     "entireScreen": "Cały ekran",
     "applicationWindow": "Okno aplikacji",

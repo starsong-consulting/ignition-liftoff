@@ -144,14 +144,14 @@ const notifyRegistrationFailure = (
     }
 
     const notification = new Notification({
-      title: 'Rocket.Chat',
+      title: app.name,
       body: `Telephony shortcut ${accelerator} could not be registered. It may already be in use.`,
     });
     notification.addListener('click', () =>
       focusRootWindow()
         .catch((error) => {
           logger.warn(
-            'Failed to focus Rocket.Chat from telephony shortcut notification'
+            'Failed to focus the app from telephony shortcut notification'
           );
           logger.warn(error);
         })
@@ -314,7 +314,7 @@ let unsubscribeFromDefaultHandlerPrompt: (() => void) | null = null;
 let unsubscribeFromDefaultHandlerSettingsListener: (() => void) | null = null;
 let lastTelephonyEnabledForPrompt = false;
 
-const WINDOWS_REGISTERED_APP_NAME = 'Rocket.Chat';
+const WINDOWS_REGISTERED_APP_NAME = 'Ignition Liftoff';
 
 const isWindowsPerMachineInstall = (): boolean =>
   process.execPath.toLowerCase().includes('\\program files');

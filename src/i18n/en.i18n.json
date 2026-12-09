@@ -19,7 +19,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "Restart required",
-      "message": "Rocket.Chat needs to restart to change window transparency. Restart now? Cancel will restore your previous setting.",
+      "message": "Ignition Liftoff needs to restart to change window transparency. Restart now? Cancel will restore your previous setting.",
       "restartNow": "Restart now",
       "cancel": "Cancel"
     },
@@ -97,7 +97,7 @@
     },
     "update": {
       "announcement": "New version is available",
-      "message": "A new version of the Rocket.Chat desktop app is available!",
+      "message": "A new version of the Ignition Liftoff desktop app is available!",
       "currentVersion": "Current version",
       "newVersion": "New version",
       "install": "Install update",
@@ -347,7 +347,7 @@
     },
     "options": {
       "report": {
-        "title": "Report errors to Rocket.Chat",
+        "title": "Report errors to Ignition Liftoff",
         "description": "Anonymously report issues to app developers. Shared information includes app version number, operating system type, workspace URL, device language and error type. No content or usernames are shared.",
         "masDescription": "This option is disabled when installed from the Mac App Store. Errors are reported through the Mac App Store error report process."
       },
@@ -426,7 +426,7 @@
       },
       "telephony": {
         "title": "Telephony",
-        "description": "Let Rocket.Chat handle phone-call shortcuts and tel: or callto: links. Turn off to disable the shortcut, ignore phone-link clicks, and hide the settings below."
+        "description": "Let Ignition Liftoff handle phone-call shortcuts and tel: or callto: links. Turn off to disable the shortcut, ignore phone-link clicks, and hide the settings below."
       },
       "telephonyServer": {
         "title": "Telephony workspace",
@@ -435,13 +435,13 @@
       },
       "telephonyShortcut": {
         "title": "Global call shortcut",
-        "description": "Press this shortcut from any app to bring Rocket.Chat to the front and open the dial pad. If a phone number is on your clipboard, it gets pre-filled.",
+        "description": "Press this shortcut from any app to bring Ignition Liftoff to the front and open the dial pad. If a phone number is on your clipboard, it gets pre-filled.",
         "placeholder": "Not set — click Save to record",
         "capturePlaceholder": "Press shortcut keys…",
         "save": "Save",
         "clear": "Clear",
         "registered": "Shortcut registered",
-        "reservedByApp": "{{accelerator}} is already used by Rocket.Chat. Pick a different combination.",
+        "reservedByApp": "{{accelerator}} is already used by Ignition Liftoff. Pick a different combination.",
         "reservedByOS": "{{accelerator}} is reserved by your operating system. Pick a different combination."
       },
       "clearPermittedScreenCaptureServers": {
@@ -769,7 +769,7 @@
     "permissionDenied": "Screen Recording Permission Denied",
     "permissionRequired": "Screen recording permission is required to share your screen.",
     "permissionInstructions": "Please enable it in your system preferences and try again.",
-    "permissionAlreadyOnHint": "Already turned on? Select Rocket.Chat in that list, remove it with the minus (−) button, and quit and reopen Rocket.Chat. Then share your screen again and allow access when macOS asks.",
+    "permissionAlreadyOnHint": "Already turned on? Select Ignition Liftoff in that list, remove it with the minus (−) button, and quit and reopen Ignition Liftoff. Then share your screen again and allow access when macOS asks.",
     "openSystemPreferences": "Open System Preferences",
     "title": "Share your screen",
     "entireScreen": "Your entire screen",
@@ -966,17 +966,17 @@
   },
   "telephony": {
     "defaultHandlerPrompt": {
-      "title": "Rocket.Chat now opens phone links",
-      "body": "tel: and callto: links from your browser or other apps can now open Rocket.Chat.",
-      "bodyWindows": "Windows still needs your confirmation. On the Default Apps page, tap each link type (tel and callto) and pick Rocket.Chat. You do this once per link type, and Windows prevents apps from setting it for you.",
-      "bodyLinux": "Other apps may still claim phone links on your system. Open default applications and set Rocket.Chat for tel: and callto: to finish.",
-      "openSettingsWindows": "Open Rocket.Chat default apps",
+      "title": "Ignition Liftoff now opens phone links",
+      "body": "tel: and callto: links from your browser or other apps can now open Ignition Liftoff.",
+      "bodyWindows": "Windows still needs your confirmation. On the Default Apps page, tap each link type (tel and callto) and pick Ignition Liftoff. You do this once per link type, and Windows prevents apps from setting it for you.",
+      "bodyLinux": "Other apps may still claim phone links on your system. Open default applications and set Ignition Liftoff for tel: and callto: to finish.",
+      "openSettingsWindows": "Open Ignition Liftoff default apps",
       "openSettingsLinux": "Open default applications",
       "dismiss": "Got it"
     },
     "diagnostics": {
       "title": "Phone-link handler diagnostics",
-      "subtitle": "Check whether your system routes tel: and callto: links to Rocket.Chat.",
+      "subtitle": "Check whether your system routes tel: and callto: links to Ignition Liftoff.",
       "refresh": "Refresh",
       "copy": "Copy diagnostics",
       "copied": "Copied",
@@ -997,17 +997,17 @@
         "unknown": "Unknown"
       },
       "checks": {
-        "isDefault.tel": "System default for click-to-call (tel:): Rocket.Chat",
-        "isDefault.callto": "System default for click-to-conference (callto:): Rocket.Chat",
-        "windows.registeredApp": "Rocket.Chat listed in Windows Registered Applications",
-        "windows.capabilities.tel": "Windows Capabilities map click-to-call (tel:) to Rocket.Chat",
-        "windows.capabilities.callto": "Windows Capabilities map click-to-conference (callto:) to Rocket.Chat",
-        "windows.progid.tel": "Windows ProgID for click-to-call (tel:) launches Rocket.Chat",
-        "windows.progid.callto": "Windows ProgID for click-to-conference (callto:) launches Rocket.Chat",
-        "darwin.handler.tel": "macOS confirms Rocket.Chat handles click-to-call (tel:)",
-        "darwin.handler.callto": "macOS confirms Rocket.Chat handles click-to-conference (callto:)",
-        "linux.xdg.tel": "Linux xdg-mime points click-to-call (tel:) at Rocket.Chat",
-        "linux.xdg.callto": "Linux xdg-mime points click-to-conference (callto:) at Rocket.Chat"
+        "isDefault.tel": "System default for click-to-call (tel:): Ignition Liftoff",
+        "isDefault.callto": "System default for click-to-conference (callto:): Ignition Liftoff",
+        "windows.registeredApp": "Ignition Liftoff listed in Windows Registered Applications",
+        "windows.capabilities.tel": "Windows Capabilities map click-to-call (tel:) to Ignition Liftoff",
+        "windows.capabilities.callto": "Windows Capabilities map click-to-conference (callto:) to Ignition Liftoff",
+        "windows.progid.tel": "Windows ProgID for click-to-call (tel:) launches Ignition Liftoff",
+        "windows.progid.callto": "Windows ProgID for click-to-conference (callto:) launches Ignition Liftoff",
+        "darwin.handler.tel": "macOS confirms Ignition Liftoff handles click-to-call (tel:)",
+        "darwin.handler.callto": "macOS confirms Ignition Liftoff handles click-to-conference (callto:)",
+        "linux.xdg.tel": "Linux xdg-mime points click-to-call (tel:) at Ignition Liftoff",
+        "linux.xdg.callto": "Linux xdg-mime points click-to-conference (callto:) at Ignition Liftoff"
       }
     }
   },

@@ -38,10 +38,11 @@ const getReadFileMock = () =>
   (jest.requireMock('fs/promises') as { readFile: jest.Mock }).readFile;
 
 const REG_OUTPUT_REGISTERED_APP =
-  '\n    Rocket.Chat    REG_SZ    Software\\Rocket.Chat\\Capabilities\n';
-const REG_OUTPUT_CAPABILITY_TEL = '\n    tel    REG_SZ    RocketChat.tel\n';
+  '\n    Ignition Liftoff    REG_SZ    Software\\Ignition Liftoff\\Capabilities\n';
+const REG_OUTPUT_CAPABILITY_TEL =
+  '\n    tel    REG_SZ    IgnitionLiftoff.tel\n';
 const REG_OUTPUT_PROGID_TEL =
-  '\n    (Default)    REG_SZ    "C:\\Program Files\\Rocket.Chat\\Rocket.Chat.exe" -- "%1"\n';
+  '\n    (Default)    REG_SZ    "C:\\Program Files\\Ignition Liftoff\\Ignition Liftoff.exe" -- "%1"\n';
 
 const setPlatform = (platform: NodeJS.Platform): (() => void) => {
   const original = process.platform;
@@ -180,7 +181,7 @@ describe('getTelephonyDiagnostics — Windows platform checks', () => {
     expect(check?.status).toBe('pass');
   });
 
-  it('windows.progid.tel passes when default value contains Rocket.Chat.exe', async () => {
+  it('windows.progid.tel passes when default value contains Ignition Liftoff.exe', async () => {
     getExecFileMock().mockResolvedValue({
       stdout: REG_OUTPUT_PROGID_TEL,
       stderr: '',
@@ -192,7 +193,7 @@ describe('getTelephonyDiagnostics — Windows platform checks', () => {
     expect(check?.status).toBe('pass');
   });
 
-  it('windows.progid.tel fails when command does not contain Rocket.Chat.exe', async () => {
+  it('windows.progid.tel fails when command does not contain Ignition Liftoff.exe', async () => {
     getExecFileMock().mockResolvedValue({
       stdout:
         '\n    (Default)    REG_SZ    "C:\\Program Files\\Teams\\Teams.exe" -- "%1"\n',
@@ -216,12 +217,12 @@ describe('getTelephonyDiagnostics — Windows platform checks', () => {
     expect(check?.details).toBeDefined();
   });
 
-  it('isDefault.tel passes when UserChoice ProgId equals RocketChat.tel', async () => {
+  it('isDefault.tel passes when UserChoice ProgId equals IgnitionLiftoff.tel', async () => {
     getExecFileMock().mockImplementation((_cmd: string, args: string[]) => {
       const keyPath: string = args[1] ?? '';
       if (keyPath.endsWith('URLAssociations\\tel\\UserChoice')) {
         return Promise.resolve({
-          stdout: '\n    ProgId    REG_SZ    RocketChat.tel\n',
+          stdout: '\n    ProgId    REG_SZ    IgnitionLiftoff.tel\n',
           stderr: '',
         });
       }
@@ -254,7 +255,7 @@ describe('getTelephonyDiagnostics — Windows platform checks', () => {
     expect(check?.action).toBe('openDefaultAppsSettings');
   });
 
-  it('isDefault.tel passes when UserChoice is missing but UserChoiceLatest equals RocketChat.tel', async () => {
+  it('isDefault.tel passes when UserChoice is missing but UserChoiceLatest equals IgnitionLiftoff.tel', async () => {
     getExecFileMock().mockImplementation((_cmd: string, args: string[]) => {
       const keyPath: string = args[1] ?? '';
       if (keyPath.endsWith('URLAssociations\\tel\\UserChoice')) {
@@ -262,7 +263,7 @@ describe('getTelephonyDiagnostics — Windows platform checks', () => {
       }
       if (keyPath.endsWith('URLAssociations\\tel\\UserChoiceLatest\\ProgId')) {
         return Promise.resolve({
-          stdout: '\n    ProgId    REG_SZ    RocketChat.tel\n',
+          stdout: '\n    ProgId    REG_SZ    IgnitionLiftoff.tel\n',
           stderr: '',
         });
       }
@@ -275,7 +276,7 @@ describe('getTelephonyDiagnostics — Windows platform checks', () => {
     expect(check?.status).toBe('pass');
   });
 
-  it('isDefault.tel fails when UserChoiceLatest points to another handler even if the protocol class launches Rocket.Chat', async () => {
+  it('isDefault.tel fails when UserChoiceLatest points to another handler even if the protocol class launches Ignition Liftoff', async () => {
     getExecFileMock().mockImplementation((_cmd: string, args: string[]) => {
       const keyPath: string = args[1] ?? '';
       if (keyPath.endsWith('URLAssociations\\tel\\UserChoice')) {
@@ -346,7 +347,7 @@ describe('getTelephonyDiagnostics — Windows platform checks', () => {
     expect(status).toBe('pass');
   });
 
-  it('isDefault.callto passes when no user choice is set but the protocol class launches Rocket.Chat.exe', async () => {
+  it('isDefault.callto passes when no user choice is set but the protocol class launches Ignition Liftoff.exe', async () => {
     getExecFileMock().mockImplementation((_cmd: string, args: string[]) => {
       const keyPath: string = args[1] ?? '';
       if (keyPath.endsWith('URLAssociations\\callto\\UserChoice')) {
@@ -360,7 +361,7 @@ describe('getTelephonyDiagnostics — Windows platform checks', () => {
       if (keyPath.includes('Software\\Classes\\callto\\shell\\open\\command')) {
         return Promise.resolve({
           stdout:
-            '\n    (Default)    REG_SZ    "C:\\Program Files\\Rocket.Chat\\Rocket.Chat.exe" "%1"\n',
+            '\n    (Default)    REG_SZ    "C:\\Program Files\\Ignition Liftoff\\Ignition Liftoff.exe" "%1"\n',
           stderr: '',
         });
       }
@@ -488,9 +489,9 @@ describe('getTelephonyDiagnostics — Linux platform checks', () => {
     jest.clearAllMocks();
   });
 
-  it('linux.xdg.tel passes when stdout contains "rocketchat"', async () => {
+  it('linux.xdg.tel passes when stdout contains "ignition-liftoff"', async () => {
     getExecFileMock().mockResolvedValue({
-      stdout: 'rocketchat.desktop\n',
+      stdout: 'ignition-liftoff.desktop\n',
       stderr: '',
     });
 
@@ -498,23 +499,25 @@ describe('getTelephonyDiagnostics — Linux platform checks', () => {
 
     const check = result.checks.find((c) => c.id === 'linux.xdg.tel');
     expect(check?.status).toBe('pass');
-    expect(check?.details).toBe('rocketchat.desktop');
+    expect(check?.details).toBe('ignition-liftoff.desktop');
   });
 
-  it('linux.xdg.tel passes when the default desktop file launches Rocket.Chat', async () => {
+  it('linux.xdg.tel passes when the default desktop file launches Ignition Liftoff', async () => {
     getExecFileMock().mockResolvedValue({
       stdout: 'chat.desktop\n',
       stderr: '',
     });
     getReadFileMock().mockResolvedValue(
-      '[Desktop Entry]\nExec=/opt/Rocket.Chat/rocket.chat %u\n'
+      '[Desktop Entry]\nExec=/opt/Ignition Liftoff/ignition-liftoff %u\n'
     );
 
     const result = await getTelephonyDiagnostics();
 
     const check = result.checks.find((c) => c.id === 'linux.xdg.tel');
     expect(check?.status).toBe('pass');
-    expect(check?.details).toContain('Exec=/opt/Rocket.Chat/rocket.chat %u');
+    expect(check?.details).toContain(
+      'Exec=/opt/Ignition Liftoff/ignition-liftoff %u'
+    );
   });
 
   it('linux.xdg.tel passes in dev when the default desktop file launches the current executable', async () => {

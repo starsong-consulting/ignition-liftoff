@@ -17,7 +17,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "Yeniden başlatma gerekli",
-      "message": "Pencere saydamlığını değiştirmek için Rocket.Chat'in yeniden başlatılması gerekiyor. Şimdi yeniden başlatılsın mı? İptal ederseniz önceki ayarınız geri yüklenir.",
+      "message": "Pencere saydamlığını değiştirmek için Ignition Liftoff'in yeniden başlatılması gerekiyor. Şimdi yeniden başlatılsın mı? İptal ederseniz önceki ayarınız geri yüklenir.",
       "restartNow": "Şimdi yeniden başlat",
       "cancel": "İptal"
     },
@@ -57,7 +57,7 @@
     },
     "update": {
       "announcement": "Yeni bir sürüm kullanılabilir",
-      "message": "Rocket.Chat için yeni bir masaüstü sürümü mevcut!",
+      "message": "Ignition Liftoff için yeni bir masaüstü sürümü mevcut!",
       "currentVersion": "Mevcut versiyon",
       "newVersion": "Yeni versiyon",
       "install": "Güncellemeyi yükle",
@@ -383,7 +383,7 @@
     "permissionDenied": "Ekran Kaydetme İzni Reddedildi",
     "permissionRequired": "Ekranınızı paylaşmak için ekran kaydetme izni gereklidir.",
     "permissionInstructions": "Lütfen sistem tercihlerinizde etkinleştirin ve tekrar deneyin.",
-    "permissionAlreadyOnHint": "Zaten açık mı? Listede Rocket.Chat'i seçin, eksi (−) düğmesiyle kaldırın, ardından Rocket.Chat'ten çıkıp yeniden açın. Sonra ekranınızı tekrar paylaşın ve macOS sorduğunda erişime izin verin.",
+    "permissionAlreadyOnHint": "Zaten açık mı? Listede Ignition Liftoff'i seçin, eksi (−) düğmesiyle kaldırın, ardından Ignition Liftoff'ten çıkıp yeniden açın. Sonra ekranınızı tekrar paylaşın ve macOS sorduğunda erişime izin verin.",
     "title": "Ekranınızı paylaşın",
     "entireScreen": "Tüm ekranınız",
     "applicationWindow": "Uygulama penceresi",

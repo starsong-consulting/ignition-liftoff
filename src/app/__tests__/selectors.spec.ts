@@ -51,7 +51,7 @@ describe('selectPersistableValues', () => {
     expect(selectPersistableValues(state as any)).toMatchObject({
       currentView: 'chats',
       machineTheme: 'dark',
-      mainWindowTitle: 'Rocket.Chat',
+      mainWindowTitle: 'Ignition Liftoff',
       externalProtocols: { tel: true },
       updateChannel: 'latest',
       isTelephonyEnabled: true,

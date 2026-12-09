@@ -471,10 +471,12 @@ describe('performElectronStartup - Platform Detection', () => {
   });
 
   describe('Telephony scheme gating', () => {
-    it('registers rocketchat at startup', () => {
+    it('registers ignition-liftoff at startup', () => {
       performElectronStartup();
 
-      expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('rocketchat');
+      expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith(
+        'ignition-liftoff'
+      );
     });
 
     it('does NOT register tel at startup', () => {

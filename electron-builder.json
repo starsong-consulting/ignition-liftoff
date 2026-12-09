@@ -1,38 +1,34 @@
 {
   "files": ["app/**/*", "package.json"],
-  "extraResources": [
-    "build/icon.ico",
-    {
-      "from": "build/RocketChatDefaultAppAssociations.xml",
-      "to": "RocketChatDefaultAppAssociations.xml"
-    },
-    "servers.json"
-  ],
-  "appId": "chat.rocket",
+  "extraResources": ["build/icon.ico", "servers.json"],
+  "appId": "eu.starsong.ignition-liftoff",
   "protocols": [
-    { "name": "Rocket.Chat", "schemes": ["rocketchat"] },
-    { "name": "Rocket.Chat Telephony", "schemes": ["callto", "tel"] }
+    {
+      "name": "Ignition Liftoff",
+      "schemes": ["ignition-liftoff"]
+    }
   ],
   "afterPack": "./build/afterPack.js",
   "mac": {
     "category": "public.app-category.productivity",
-    "target": ["dmg", "pkg", "zip", "mas"],
+    "target": ["dmg", "zip"],
     "icon": "build/icon.icns",
-    "bundleVersion": "261014",
-    "helperBundleId": "chat.rocket.electron.helper",
+    "helperBundleId": "eu.starsong.ignition-liftoff.helper",
     "type": "distribution",
-    "artifactName": "rocketchat-${version}-${os}.${ext}",
+    "artifactName": "ignition-liftoff-${version}-${os}-${arch}.${ext}",
     "mergeASARs": false,
     "extendInfo": {
       "NSMicrophoneUsageDescription": "I need access to your microphone to record the audio you want to send.",
       "NSCameraUsageDescription": "I need access to your camera to record the video you want to send.",
-      "NSScreenCaptureDescription": "I need access to your screen to share it through video calls when you want to."
+      "NSScreenCaptureDescription": "I need access to your screen to share it through video calls when you want to.",
+      "CFBundleDisplayName": "Ignition Liftoff"
     },
-    "hardenedRuntime": true,
+    "hardenedRuntime": false,
     "gatekeeperAssess": false,
-    "provisioningProfile": "Desktop.provisionprofile",
     "entitlements": "build/entitlements.mac.plist",
-    "entitlementsInherit": "build/entitlements.mac.plist"
+    "entitlementsInherit": "build/entitlements.mac.plist",
+    "identity": null,
+    "notarize": false
   },
   "dmg": {
     "background": "build/background.png",
@@ -50,26 +46,10 @@
       }
     ]
   },
-  "pkg": {
-    "isRelocatable": false,
-    "overwriteAction": "upgrade"
-  },
-  "mas": {
-    "entitlements": "build/entitlements.mas.plist",
-    "entitlementsInherit": "build/entitlements.mas.inherit.plist",
-    "entitlementsLoginHelper": "build/entitlements.mas.inherit.plist",
-    "hardenedRuntime": false,
-    "asarUnpack": ["node_modules"],
-    "artifactName": "rocketchat-${version}-mas.${ext}"
-  },
   "win": {
     "target": [
       {
         "target": "nsis",
-        "arch": ["x64", "ia32", "arm64"]
-      },
-      {
-        "target": "msi",
         "arch": ["x64", "ia32", "arm64"]
       },
       {
@@ -79,16 +59,10 @@
     ],
     "icon": "build/icon.ico",
     "legalTrademarks": "",
-    "verifyUpdateCodeSignature": true,
+    "verifyUpdateCodeSignature": false,
     "requestedExecutionLevel": "asInvoker",
     "signAndEditExecutable": true,
-    "artifactName": "rocketchat-${version}-${os}-${arch}.${ext}",
-    "signtoolOptions": {
-      "sign": "./build/winSignKms.js",
-      "signingHashAlgorithms": ["sha256"],
-      "timeStampServer": "http://timestamp.digicert.com",
-      "publisherName": ["Rocket.Chat Technologies Corp."]
-    }
+    "artifactName": "ignition-liftoff-${version}-${os}-${arch}.${ext}"
   },
   "nsis": {
     "oneClick": false,
@@ -99,7 +73,7 @@
     "uninstallerIcon": "build/uninstallerIcon.ico",
     "installerSidebar": "build/installerSidebar.bmp",
     "uninstallerSidebar": "build/uninstallerSidebar.bmp",
-    "uninstallDisplayName": "${productName} ${version}",
+    "uninstallDisplayName": "Ignition Liftoff ${version}",
     "include": "build/installer.nsh",
     "license": "LICENSE",
     "deleteAppDataOnUninstall": false,
@@ -109,80 +83,38 @@
     "runAfterFinish": true,
     "createDesktopShortcut": "always",
     "createStartMenuShortcut": true,
-    "menuCategory": false
-  },
-  "msiProjectCreated": "./build/msiProjectCreated.js",
-  "msi": {
-    "perMachine": true,
-    "warningsAsErrors": false,
-    "additionalWixArgs": ["-sval"]
+    "menuCategory": false,
+    "artifactName": "ignition-liftoff-setup-${version}-${arch}.${ext}"
   },
   "appx": {
-    "backgroundColor": "#2f343d",
+    "backgroundColor": "#1f2a44",
     "languages": ["en-US", "en-GB", "pt-BR"],
-    "identityName": "0B67C87C.RocketChat",
-    "publisher": "CN=BBFF7141-7CAF-4FCD-8930-083FCDE6E854",
-    "publisherDisplayName": "Rocket.Chat Technologies Corp.",
-    "applicationId": "RocketChat",
-    "displayName": "Rocket.Chat"
+    "identityName": "StarsongConsulting.IgnitionLiftoff",
+    "publisher": "CN=Starsong Consulting",
+    "publisherDisplayName": "Starsong Consulting",
+    "applicationId": "IgnitionLiftoff",
+    "displayName": "Ignition Liftoff"
   },
   "linux": {
-    "target": ["AppImage", "tar.gz", "deb", "rpm", "snap", "flatpak"],
-    "executableName": "rocketchat-desktop",
+    "target": ["AppImage"],
+    "executableName": "ignition-liftoff",
     "category": "GNOME;GTK;Network;InstantMessaging",
     "desktop": {
       "entry": {
-        "Name": "Rocket.Chat",
-        "Comment": "Official Rocket.Chat Desktop Client",
-        "GenericName": "Rocket.Chat",
+        "Name": "Ignition Liftoff",
+        "Comment": "Ignition Liftoff desktop client",
+        "GenericName": "Chat client",
         "Categories": "GNOME;GTK;Network;InstantMessaging",
-        "MimeType": "x-scheme-handler/rocketchat;x-scheme-handler/callto;x-scheme-handler/tel;"
+        "MimeType": "x-scheme-handler/ignition-liftoff;",
+        "StartupWMClass": "Ignition Liftoff"
       }
     },
-    "artifactName": "rocketchat-${version}-${os}-${arch}.${ext}"
+    "artifactName": "ignition-liftoff-${version}-${os}-${arch}.${ext}"
   },
   "deb": {
     "fpm": ["--after-install=build/linux/postinst.sh"],
     "recommends": ["xdg-desktop-portal", "xdg-desktop-portal-gtk"]
   },
-  "rpm": {
-    "fpm": [
-      "--rpm-rpmbuild-define=_build_id_links none",
-      "--rpm-tag=Recommends: xdg-desktop-portal",
-      "--rpm-tag=Recommends: xdg-desktop-portal-gtk"
-    ]
-  },
-  "snap": {
-    "base": "core22",
-    "allowNativeWayland": false,
-    "plugs": [
-      "desktop",
-      "desktop-legacy",
-      "home",
-      "x11",
-      "wayland",
-      "unity7",
-      "browser-support",
-      "network",
-      "gsettings",
-      "pulseaudio",
-      "opengl",
-      "camera",
-      "audio-playback",
-      "audio-record",
-      "screen-inhibit-control",
-      "upower-observe",
-      "pipewire"
-    ]
-  },
   "afterSign": "./build/notarize.js",
-  "generateUpdatesFilesForAllChannels": true,
-  "publish": [
-    {
-      "provider": "github",
-      "owner": "RocketChat",
-      "repo": "Rocket.Chat.Electron",
-      "vPrefixedTagName": false
-    }
-  ]
+  "publish": null
 }

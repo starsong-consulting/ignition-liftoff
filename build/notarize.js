@@ -25,7 +25,7 @@ exports.default = async function afterSign(context) {
 
     notarize({
       tool: 'notarytool',
-      appBundleId: 'chat.rocket',
+      appBundleId: 'eu.starsong.ignition-liftoff',
       appPath: `${appOutDir}/${appName}.app`,
       appleId: process.env.APPLEID,
       appleIdPassword: process.env.APPLEIDPASS,

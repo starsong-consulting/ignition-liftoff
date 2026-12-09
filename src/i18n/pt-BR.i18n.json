@@ -19,7 +19,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "É necessário reiniciar",
-      "message": "O Rocket.Chat precisa ser reiniciado para alterar a transparência da janela. Reiniciar agora? Se você cancelar, a configuração anterior será restaurada.",
+      "message": "O Ignition Liftoff precisa ser reiniciado para alterar a transparência da janela. Reiniciar agora? Se você cancelar, a configuração anterior será restaurada.",
       "restartNow": "Reiniciar agora",
       "cancel": "Cancelar"
     },
@@ -87,7 +87,7 @@
     },
     "update": {
       "announcement": "Nova versão está disponível",
-      "message": "Uma nova versão do aplicativo desktop Rocket.Chat está disponível!",
+      "message": "Uma nova versão do aplicativo desktop Ignition Liftoff está disponível!",
       "currentVersion": "Versão Atual",
       "newVersion": "Nova Versão",
       "install": "Instalar Atualização",
@@ -587,7 +587,7 @@
     "permissionDenied": "Permissão de Gravação de Tela Negada",
     "permissionRequired": "A permissão de gravação de tela é necessária para compartilhar sua tela.",
     "permissionInstructions": "Por favor, ative-a nas preferências do sistema e tente novamente.",
-    "permissionAlreadyOnHint": "Já está ativado? Selecione o Rocket.Chat nessa lista, remova-o com o botão de menos (−) e feche e abra o Rocket.Chat de novo. Depois compartilhe a tela novamente e permita o acesso quando o macOS pedir.",
+    "permissionAlreadyOnHint": "Já está ativado? Selecione o Ignition Liftoff nessa lista, remova-o com o botão de menos (−) e feche e abra o Ignition Liftoff de novo. Depois compartilhe a tela novamente e permita o acesso quando o macOS pedir.",
     "title": "Compartilhar sua tela",
     "entireScreen": "Toda sua tela",
     "applicationWindow": "Janela de aplicativo",

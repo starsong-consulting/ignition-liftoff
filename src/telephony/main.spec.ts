@@ -819,7 +819,7 @@ describe('telephony default-handler prompt', () => {
     });
     Object.defineProperty(process, 'execPath', {
       value:
-        'C:\\Users\\Jean\\AppData\\Local\\Programs\\Rocket.Chat\\Rocket.Chat.exe',
+        'C:\\Users\\Jean\\AppData\\Local\\Programs\\Ignition Liftoff\\Ignition Liftoff.exe',
       writable: true,
       configurable: true,
     });
@@ -829,7 +829,7 @@ describe('telephony default-handler prompt', () => {
     settingsCallback();
 
     expect(shellMock.openExternal).toHaveBeenCalledWith(
-      'ms-settings:defaultapps?registeredAppUser=Rocket.Chat'
+      'ms-settings:defaultapps?registeredAppUser=Ignition%20Liftoff'
     );
   });
 
@@ -840,7 +840,7 @@ describe('telephony default-handler prompt', () => {
       configurable: true,
     });
     Object.defineProperty(process, 'execPath', {
-      value: 'C:\\Program Files\\Rocket.Chat\\Rocket.Chat.exe',
+      value: 'C:\\Program Files\\Ignition Liftoff\\Ignition Liftoff.exe',
       writable: true,
       configurable: true,
     });
@@ -850,7 +850,7 @@ describe('telephony default-handler prompt', () => {
     settingsCallback();
 
     expect(shellMock.openExternal).toHaveBeenCalledWith(
-      'ms-settings:defaultapps?registeredAppMachine=Rocket.Chat'
+      'ms-settings:defaultapps?registeredAppMachine=Ignition%20Liftoff'
     );
   });
 

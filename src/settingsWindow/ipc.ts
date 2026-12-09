@@ -121,7 +121,7 @@ const buildSettingsWindow = async (focusOnShow: boolean): Promise<void> => {
     ...position,
     resizable: false,
     maximizable: false,
-    title: 'Settings - Rocket.Chat',
+    title: 'Settings - Ignition Liftoff',
     // The toolbar doubles as the title bar wherever the platform allows it, so
     // the window shows one header instead of a native title bar stacked on an
     // in-app one.

@@ -19,7 +19,7 @@
   "dialog": {
     "transparencyRestart": {
       "title": "Redémarrage nécessaire",
-      "message": "Rocket.Chat doit redémarrer pour modifier la transparence de la fenêtre. Redémarrer maintenant ? Si vous annulez, votre réglage précédent sera rétabli.",
+      "message": "Ignition Liftoff doit redémarrer pour modifier la transparence de la fenêtre. Redémarrer maintenant ? Si vous annulez, votre réglage précédent sera rétabli.",
       "restartNow": "Redémarrer maintenant",
       "cancel": "Annuler"
     },
@@ -78,7 +78,7 @@
     },
     "update": {
       "announcement": "Une nouvelle mise à jour est disponible",
-      "message": "Une mise à jour de Rocket.Chat Desktop App est disponible !",
+      "message": "Une mise à jour de Ignition Liftoff Desktop App est disponible !",
       "currentVersion": "Version actuelle",
       "newVersion": "Nouvelle version",
       "install": "Installer la mise à jour",
@@ -542,7 +542,7 @@
     "permissionDenied": "Permission d'Enregistrement d'Écran Refusée",
     "permissionRequired": "La permission d'enregistrement d'écran est requise pour partager votre écran.",
     "permissionInstructions": "Veuillez l'activer dans les préférences système et réessayer.",
-    "permissionAlreadyOnHint": "Déjà activé ? Sélectionnez Rocket.Chat dans cette liste, supprimez-le avec le bouton moins (−), puis quittez et rouvrez Rocket.Chat. Partagez ensuite à nouveau votre écran et autorisez l’accès lorsque macOS le demande.",
+    "permissionAlreadyOnHint": "Déjà activé ? Sélectionnez Ignition Liftoff dans cette liste, supprimez-le avec le bouton moins (−), puis quittez et rouvrez Ignition Liftoff. Partagez ensuite à nouveau votre écran et autorisez l’accès lorsque macOS le demande.",
     "title": "Partager votre écran",
     "entireScreen": "Votre écran entier",
     "applicationWindow": "Fenêtre d'application",

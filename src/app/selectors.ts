@@ -60,7 +60,7 @@ const selectPersistableValuesB = createStructuredSelector({
   isNTLMCredentialsEnabled: ({ isNTLMCredentialsEnabled }: RootState) =>
     isNTLMCredentialsEnabled,
   mainWindowTitle: ({ mainWindowTitle }: RootState) =>
-    mainWindowTitle || 'Rocket.Chat',
+    mainWindowTitle || 'Ignition Liftoff',
   selectedBrowser: ({ selectedBrowser }: RootState) => selectedBrowser,
   videoCallWindowState: ({ videoCallWindowState }: RootState) =>
     videoCallWindowState,
