@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Placeholder artwork. Replace this file and run `yarn build-icons`. -->
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="#1f2a44"/>
+  <g fill="#ffffff">
+    <rect x="148" y="136" width="56" height="240"/>
+    <rect x="260" y="136" width="56" height="240"/>
+    <rect x="260" y="320" width="120" height="56"/>
+  </g>
+</svg>

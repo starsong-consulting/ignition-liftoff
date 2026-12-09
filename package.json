@@ -36,6 +36,7 @@
     "build-mac": "NODE_ENV=production yarn build && yarn electron-builder --publish never --mac --arm64",
     "build-win": "NODE_ENV=production yarn build && yarn electron-builder --publish never --win",
     "build-linux": "NODE_ENV=production yarn build && yarn electron-builder --publish never --linux",
+    "build-icons": "node scripts/build-icons.mjs",
     "build-assets": "ts-node -O '{\"module\":\"commonjs\"}' src/buildAssets.ts",
     "build-assets-win": "ts-node -O \"{\\\"module\\\":\\\"commonjs\\\"}\" src/buildAssets.ts",
     "release": "yarn electron-builder --publish onTagOrDraft --x64",

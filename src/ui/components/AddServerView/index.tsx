@@ -29,7 +29,7 @@ import type { RootAction } from '../../../store/actions';
 import type { RootState } from '../../../store/rootReducer';
 import * as urls from '../../../urls';
 import { ADD_SERVER_VIEW_SERVER_ADDED } from '../../actions';
-import { RocketChatLogo } from '../RocketChatLogo';
+import { AppLogo } from '../AppLogo';
 import { Wrapper } from './styles';
 
 const defaultServerUrl = new URL(urls.open);
@@ -168,7 +168,7 @@ export const AddServerView = () => {
           <Tile flush>
             <Box padding='x24'>
               <Margins block='x16'>
-                <RocketChatLogo />
+                <AppLogo />
               </Margins>
               <FieldGroup>
                 <Field>
