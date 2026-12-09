@@ -44,11 +44,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: web-ui
-      - run: mkdir -p "$RUNNER_TEMP/web-ui" && tar -xzf web-ui.tgz -C "$RUNNER_TEMP/web-ui"
+      - run: mkdir -p web-ui-dist && tar -xzf web-ui.tgz -C web-ui-dist
       - run: node .yarn/releases/yarn-4.6.0.cjs install --immutable
       - name: Build
         env:
-          WEB_UI_DIST: ${{ runner.temp }}/web-ui
+          WEB_UI_DIST: ${{ github.workspace }}/web-ui-dist
         run: |
           node .yarn/releases/yarn-4.6.0.cjs fetch-web-ui
           NODE_ENV=production node .yarn/releases/yarn-4.6.0.cjs build
@@ -79,11 +79,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: web-ui
-      - run: mkdir -p "$RUNNER_TEMP/web-ui" && tar -xzf web-ui.tgz -C "$RUNNER_TEMP/web-ui"
+      - run: mkdir -p web-ui-dist && tar -xzf web-ui.tgz -C web-ui-dist
       - run: yarn install --immutable
       - run: yarn build-linux
         env:
-          WEB_UI_DIST: ${{ runner.temp }}/web-ui
+          WEB_UI_DIST: ${{ github.workspace }}/web-ui-dist
       - uses: actions/upload-artifact@v4
         with:
           name: linux
@@ -102,11 +102,11 @@ jobs:
         with:
           name: web-ui
       - shell: bash
-        run: mkdir -p "$RUNNER_TEMP/web-ui" && tar -xzf web-ui.tgz -C "$RUNNER_TEMP/web-ui"
+        run: mkdir -p web-ui-dist && tar -xzf web-ui.tgz -C web-ui-dist
       - run: yarn install --immutable
       - run: yarn build-win
         env:
-          WEB_UI_DIST: ${{ runner.temp }}/web-ui
+          WEB_UI_DIST: ${{ github.workspace }}/web-ui-dist
       - uses: actions/upload-artifact@v4
         with:
           name: windows
