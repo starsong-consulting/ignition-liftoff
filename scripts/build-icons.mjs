@@ -14,6 +14,9 @@ const Jimp = require('jimp');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceSvg = fs.readFileSync(path.join(root, 'build/icon-source.svg'));
 const sourceHref = `data:image/svg+xml;base64,${sourceSvg.toString('base64')}`;
+// macOS menu-bar images only keep their shape, so they come from a plain silhouette.
+const traySvg = fs.readFileSync(path.join(root, 'build/tray-source.svg'));
+const trayHref = `data:image/svg+xml;base64,${traySvg.toString('base64')}`;
 
 const PRODUCT_NAME = 'Ignition Liftoff';
 const PRESENCE_COLORS = {
@@ -94,7 +97,7 @@ const disconnectedOverlay = () =>
 
 // `monochrome` turns the artwork into a black glyph whose light parts become
 // transparent, as macOS template and menu-bar images need.
-const trayIcon = ({ overlay, monochrome = false, scale = 1 }) => `
+const trayIcon = ({ overlay, monochrome = false, scale = 1, href = sourceHref }) => `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <mask id="cut">
@@ -107,7 +110,7 @@ const trayIcon = ({ overlay, monochrome = false, scale = 1 }) => `
   </defs>
   <g transform="translate(256 256) scale(${scale}) translate(-256 -256)">
     <g ${overlay ? 'mask="url(#cut)"' : ''} ${monochrome ? 'filter="url(#monochrome)"' : ''}>
-      <image width="512" height="512" href="${sourceHref}"/>
+      <image width="512" height="512" href="${href}"/>
     </g>
     ${overlay ?? ''}
   </g>
@@ -186,7 +189,7 @@ const buildTrayIcons = async () => {
     ['disconnected', disconnectedOverlay()],
   ];
   for (const [name, overlay] of darwin) {
-    const svg = trayIcon({ overlay, monochrome: true, scale: 0.8 });
+    const svg = trayIcon({ overlay, monochrome: true, scale: 0.9, href: trayHref });
     write(`src/public/images/tray/darwin/${name}.png`, render(svg, 24));
     write(`src/public/images/tray/darwin/${name}@2x.png`, render(svg, 48));
   }

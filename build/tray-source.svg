@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- macOS menu-bar silhouette of the app icon: only its shape counts, so it is solid black on transparent. -->
+  <g fill="#000">
+    <path d="M216 120c0-34 18-68 40-96 22 28 40 62 40 96v194h-80z"/>
+    <rect x="150" y="170" width="52" height="150" rx="14"/>
+    <rect x="310" y="170" width="52" height="150" rx="14"/>
+    <path d="M256 334c-26 40-36 76-36 104 0 30 14 56 36 74 22-18 36-44 36-74 0-28-10-64-36-104z"/>
+    <path d="M176 334c-16 26-22 50-22 68 0 20 9 36 22 48 13-12 22-28 22-48 0-18-6-42-22-68z"/>
+    <path d="M336 334c-16 26-22 50-22 68 0 20 9 36 22 48 13-12 22-28 22-48 0-18-6-42-22-68z"/>
+  </g>
+  <rect x="236" y="150" width="40" height="40" rx="10" fill="#fff"/>
+</svg>

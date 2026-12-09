@@ -1,9 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Placeholder artwork. Replace this file and run `yarn build-icons`. -->
-  <rect x="32" y="32" width="448" height="448" rx="96" fill="#1f2a44"/>
-  <g fill="#ffffff">
-    <rect x="148" y="136" width="56" height="240"/>
-    <rect x="260" y="136" width="56" height="240"/>
-    <rect x="260" y="320" width="120" height="56"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Ignition Liftoff: a rocket whose boosters are panes, at ignition. Inset to the macOS icon grid (824 of 1024). Run `yarn build-icons` after editing. -->
+  <g transform="translate(100 100) scale(0.8046875)">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a45"/>
+      <stop offset="1" stop-color="#22184a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.78" r="0.6">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="1"/>
+      <stop offset="0.3" stop-color="#ff7a2e" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#fff0b8"/>
+      <stop offset="0.75" stop-color="#ffab3d"/>
+      <stop offset="1" stop-color="#ff6326" stop-opacity="0.9"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="228"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#sky)"/>
+    <rect width="1024" height="1024" fill="url(#glow)"/>
+    <!-- three engine flames under three panes -->
+    <path d="M372 560c-34 60-48 120-48 170 0 70 22 120 48 160 26-40 48-90 48-160 0-50-14-110-48-170z" fill="url(#flame)" opacity="0.9"/>
+    <path d="M652 560c-34 60-48 120-48 170 0 70 22 120 48 160 26-40 48-90 48-160 0-50-14-110-48-170z" fill="url(#flame)" opacity="0.9"/>
+    <path d="M512 560c-56 90-80 170-80 240 0 90 34 160 80 220 46-60 80-130 80-220 0-70-24-150-80-240z" fill="url(#flame)"/>
+    <!-- smoke on the pad -->
+    <g fill="#ffe2b8" opacity="0.8"><circle cx="230" cy="930" r="110"/><circle cx="380" cy="960" r="120"/><circle cx="650" cy="960" r="120"/><circle cx="800" cy="930" r="110"/></g>
+    <!-- rocket: panes -->
+    <rect x="322" y="300" width="100" height="280" rx="26" fill="#a9c2ff"/>
+    <rect x="602" y="300" width="100" height="280" rx="26" fill="#a9c2ff"/>
+    <path d="M444 210c0-60 30-120 68-170 38 50 68 110 68 170v370h-136z" fill="#fff"/>
+    <rect x="484" y="250" width="56" height="56" rx="14" fill="#22184a"/>
   </g>
+</g>
 </svg>
