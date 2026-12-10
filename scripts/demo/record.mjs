@@ -60,7 +60,9 @@ const overlay = () => {
 			setTimeout(() => ripple.remove(), 600);
 		}, true);
 		addEventListener('dragstart', (e) => {
-			chip.textContent = (e.target.closest?.('[title]')?.getAttribute('title') || e.target.textContent || '').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 40);
+			const tabs = e.target.matches?.('[role="tablist"]') ? [...e.target.querySelectorAll('[role="tab"][title], [title]:not(button)')].map((tab) => tab.title) : [];
+			const label = tabs.length ? [...new Set(tabs)].join(' + ') : e.target.closest?.('[title]')?.getAttribute('title') || e.target.textContent || '';
+			chip.textContent = label.replace(/[^\p{L}\p{N} ._+-]/gu, '').trim().slice(0, 48);
 			chip.style.opacity = '1';
 		}, true);
 		const endDrag = () => { chip.style.opacity = '0'; };
@@ -125,8 +127,8 @@ const click = async (locator, pause = 900) => {
 	await page.mouse.up();
 	await page.waitForTimeout(pause);
 };
-const drag = async (source, to, pause = 1400) => {
-	const { x, y } = await center(source);
+const drag = async (source, to, pause = 1400, from) => {
+	const { x, y } = from ?? (await center(source));
 	await glide(x, y);
 	await page.mouse.down();
 	await page.mouse.move(x + 6, y + 4);
@@ -173,36 +175,46 @@ await wait(800);
 
 await caption('Click a room in the sidebar: it opens as a new tab', 'Open as tabs');
 await wait(600);
-await click(sidebar('/channel/design-review'), 1200);
-await click(sidebar('/channel/telemetry'), 1600);
-
-await caption('Arrange every open room at once', 'Arranging');
-await wait(700);
-for (const [label, name] of [['Columns', 'Arrange as columns'], ['Rows', 'Arrange as rows'], ['Grid', 'Arrange as grid'], ['Tabs: gather all in one pane', 'Gather all in one pane']]) {
-	await caption(label);
-	await click(page.getByRole('button', { name, exact: true }), 1300);
-}
+await click(sidebar('/channel/design-review'), 1100);
+await click(sidebar('/channel/telemetry'), 1400);
 
 await caption('Switch the open mode to "In a new pane"', 'Open in new panes');
-await click(group('launch-control').getByRole('button', { name: 'Pane options' }), 900);
-await click(page.getByRole('menuitem', { name: 'In a new pane' }), 700);
-await click(sidebar('/channel/ground-ops'), 1500);
-
-await caption('Drag a room to the side of a pane to split it', 'Drag and drop');
-const right = await paneBox('ground-ops');
-await drag(page.locator('a[href^="/direct/"]').first(), { x: right.x + right.width / 2, y: right.y + right.height - 90 }, 1600);
-await caption('Or drop it on a tab bar to add a tab');
-const target = await paneBox('ground-ops');
-await drag(page.locator(`[data-pane-group] [title="telemetry"]`).first(), { x: target.x + target.width * 0.6, y: target.y + 16 }, 1500);
+await click(group('launch-control').getByRole('button', { name: 'Pane options' }), 800);
+await click(page.getByRole('menuitem', { name: 'In a new pane' }), 600);
+await click(sidebar('/channel/ground-ops'), 1400);
 
 await caption('Open a thread in a pane of its own', 'Threads');
-await click(page.locator('[data-pane-group] [title="launch-control"]').first(), 900);
+await click(page.locator('[data-pane-group] [title="launch-control"]').first(), 800);
 const message = page.locator('[data-pane-view] [role="listitem"]').filter({ hasText: 'Fuel loading starts' }).first();
 const m = await center(message);
 await glide(m.x, m.y);
+await wait(400);
+await click(message.getByRole('button', { name: 'More', exact: true }), 600);
+await click(page.getByRole('menuitem', { name: 'Open thread in new pane' }), 2200);
+await click(page.getByRole('button', { name: /^Close Thread in/ }).first(), 900);
+
+await caption('Drag a room to the side of a pane to split it', 'Drag and drop');
+const right = await paneBox('ground-ops');
+await drag(page.locator('a[href^="/direct/"]').first(), { x: right.x + right.width / 2, y: right.y + right.height - 90 }, 1300);
+await caption('Or drop it on a tab bar to add a tab');
+const target = await paneBox('ground-ops');
+await drag(page.locator('[data-pane-group] [title="telemetry"]').first(), { x: target.x + target.width * 0.6, y: target.y + 16 }, 1300);
+
+await caption('Drag the empty part of a tab bar to move the whole pane', 'Moving panes');
+const bar = await group('ground-ops').getByRole('tablist').boundingBox();
+const left = await paneBox('launch-control');
+await drag(group('ground-ops').getByRole('tablist'), { x: left.x + 50, y: left.y + left.height / 2 }, 1500, { x: bar.x + bar.width - 40, y: bar.y + bar.height / 2 });
+
+await caption('Columns, Rows and Grid keep each pane\'s tabs together', 'Arranging');
 await wait(500);
-await click(message.getByRole('button', { name: 'More', exact: true }), 700);
-await click(page.getByRole('menuitem', { name: 'Open thread in new pane' }), 2400);
+for (const name of ['Arrange as rows', 'Arrange as grid', 'Arrange as columns']) await click(page.getByRole('button', { name, exact: true }), 1200);
+await caption('More layouts: focused pane large, others beside');
+await click(page.getByRole('button', { name: 'More layouts', exact: true }), 700);
+await click(page.getByRole('menuitem', { name: 'Focused pane large, others beside' }), 1500);
+await caption('Tabs gathers every room into one pane');
+await click(page.getByRole('button', { name: 'Gather all in one pane', exact: true }), 1300);
+await caption('From one pane, Grid gives every room a pane of its own');
+await click(page.getByRole('button', { name: 'Arrange as grid', exact: true }), 1700);
 
 await caption('Narrow the window: panes that do not fit fold into tabs', 'Narrow windows');
 await page.mouse.move(-10, -10);

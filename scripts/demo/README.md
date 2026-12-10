@@ -18,7 +18,7 @@ Playwright comes from the Rocket.Chat checkout (`RC_REPO`, default `../Rocket.Ch
 
 ## Screenshots
 
-`shots.mjs` writes the images in `docs/images/` from the dev server.
+`shots.mjs` writes the images in `docs/images/` from the client at `WEB` (default http://localhost:3200).
 
 ## Video
 

@@ -1,5 +1,7 @@
 import { createRequire } from 'node:module';
-const { chromium } = createRequire('/home/teal/src/Rocket.Chat/package.json')('playwright');
+const RC = process.env.RC_REPO ?? new URL('../../../Rocket.Chat', import.meta.url).pathname;
+const { chromium } = createRequire(`${RC}/package.json`)('playwright');
+const WEB = process.env.WEB ?? 'http://localhost:3200';
 const API = 'http://localhost:3100/api/v1';
 const a = (await (await fetch(`${API}/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user: 'panesadmin', password: 'panes-local-test' }) })).json()).data;
 const H = { 'X-User-Id': a.userId, 'X-Auth-Token': a.authToken, 'content-type': 'application/json' };
@@ -17,12 +19,12 @@ const layouts = {
 	hero: { layout: { type: 'split', id: crypto.randomUUID(), axis: 'row', sizes: [0.5, 0.5], children: [g([R['launch-control'], R['design-review']]), { type: 'split', id: crypto.randomUUID(), axis: 'column', sizes: [0.5, 0.5], children: [g([R.telemetry]), g([R['ground-ops']])] }] }, focused: R['launch-control'] },
 	thread: { layout: { type: 'split', id: crypto.randomUUID(), axis: 'row', sizes: [0.5, 0.5], children: [g([R['launch-control']]), g([`thread:${R['launch-control']}:${tm}`])] }, focused: R['launch-control'] },
 };
-const browser = await chromium.launch({ executablePath: '/home/teal/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome' });
+const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/home/teal/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome' });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
-const out = '/home/teal/src/ignition-liftoff/docs/images';
-const ready = async () => { await page.locator('[data-pane-group]').first().waitFor({ timeout: 60000 }); await page.waitForTimeout(3500); await page.locator("[data-pane-view] header").first().waitFor(); await page.waitForTimeout(4000); await page.mouse.move(800, 5); };
-const load = async (name) => { await page.evaluate(({ k, v }) => localStorage.setItem(k, JSON.stringify(v)), { k: `rc-panes:${a.userId}`, v: layouts[name] }); await page.goto('http://localhost:3000/channel/launch-control'); await ready(); };
-await page.goto('http://localhost:3000/channel/launch-control', { timeout: 120000 });
+const out = new URL('../../docs/images', import.meta.url).pathname;
+const ready = async () => { await page.locator('[data-pane-group]').first().waitFor({ timeout: 60000 }); await page.waitForTimeout(3500); await page.locator("[data-pane-view] header").first().waitFor(); await page.waitForTimeout(4000); await page.getByRole('button', { name: 'Cancel', exact: true }).click({ timeout: 2000 }).catch(() => {}); await page.mouse.move(800, 5); };
+const load = async (name) => { await page.evaluate(({ k, v }) => localStorage.setItem(k, JSON.stringify(v)), { k: `rc-panes:${a.userId}`, v: layouts[name] }); await page.goto(`${WEB}/channel/launch-control`); await ready(); };
+await page.goto(`${WEB}/channel/launch-control`, { timeout: 120000 });
 await page.getByRole('textbox', { name: /email|username/i }).fill('panesadmin', { timeout: 120000 });
 await page.locator('input[type=password]').fill('panes-local-test');
 await page.getByRole('button', { name: 'Login', exact: true }).click();
@@ -35,6 +37,10 @@ await page.screenshot({ path: `${out}/panes.png` });
 await page.locator('[data-pane-group]').first().getByRole('button', { name: 'Pane options' }).click();
 await page.waitForTimeout(500);
 await page.screenshot({ path: `${out}/pane-menu.png` });
+await page.keyboard.press('Escape');
+await page.getByRole('button', { name: 'More layouts', exact: true }).click();
+await page.waitForTimeout(500);
+await page.screenshot({ path: `${out}/more-layouts.png` });
 await page.keyboard.press('Escape');
 const body = await page.locator('[data-pane-view]').nth(2).boundingBox();
 const tele = await page.locator(`[data-pane-view="${R.telemetry}"]`).boundingBox();
