@@ -38,8 +38,8 @@ const graph = [
 	`[a][outro]xfade=transition=fade:duration=${FADE}:offset=${(shift + demoLength - FADE).toFixed(3)}[v]`,
 ].join(';');
 const inputs = ['-y', '-loop', '1', '-t', String(INTRO), '-i', join(dir, 'intro.png'), '-f', 'concat', '-safe', '0', '-i', join(dir, 'concat.txt'), '-loop', '1', '-t', String(OUTRO), '-i', join(dir, 'outro.png'), '-filter_complex', graph, '-map', '[v]', '-an'];
-execFileSync('ffmpeg', [...inputs, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-tune', 'stillimage', join(dir, 'video.mp4')], { stdio: 'inherit' });
-execFileSync('ffmpeg', [...inputs, '-c:v', 'libvpx-vp9', '-crf', '38', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', join(dir, 'video.webm')], { stdio: 'inherit' });
+execFileSync('ffmpeg', [...inputs, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-profile:v', 'high', join(dir, 'video.mp4')], { stdio: 'inherit' });
+execFileSync('ffmpeg', [...inputs, '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuv420p', '-crf', '38', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', join(dir, 'video.webm')], { stdio: 'inherit' });
 
 // Music across the whole video, plates included, faded in and out and normalized to -18 LUFS in two passes.
 execFileSync('python3', ['-I', join(here, 'music.py'), duration.toFixed(3), join(dir, 'music.wav')], { stdio: 'inherit' });
