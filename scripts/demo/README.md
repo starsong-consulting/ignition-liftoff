@@ -32,4 +32,4 @@ cp /tmp/il-demo/out/{demo.mp4,poster.jpg,chapters.vtt,chapters.json} site/media/
 
 ## Music
 
-`soundtrack.opus` is an original electro house track by Teal Bauer, written and rendered in hexrow, all synthesized without samples. It is timed to this cut: every chapter change lands on a downbeat, the Arranging section hits each layout switch, and a final chord rings through the outro plate. Re-recording the demo with different timing needs a new track. `encode.mjs` trims it to the video, fades out the last half second and normalizes it to -18 LUFS (true peak -2 dBTP) with two `loudnorm` passes.
+`soundtrack.opus` is "Ignition Liftoff (Theme)" by Sternwerk, credited that way in the site footer. It is an original electro house track, all synthesized without samples. It is timed to this cut: every chapter change lands on a downbeat, the Arranging section hits each layout switch, and a final chord rings through the outro plate. Re-recording the demo with different timing needs a new track. `encode.mjs` trims it to the video, fades out the last half second and normalizes it to -18 LUFS (true peak -2 dBTP) with two `loudnorm` passes.
