@@ -1,5 +1,5 @@
-// Encodes the frames from record.mjs into demo.mp4 (H.264, AAC) and demo.webm (VP9, Opus) with the music from
-// music.py, plus a poster and a WebVTT chapter track.
+// Encodes the frames from record.mjs into demo.mp4 (H.264, AAC) and demo.webm (VP9, Opus) with the soundtrack
+// in soundtrack.opus, plus a poster and a WebVTT chapter track.
 // Usage: node scripts/demo/encode.mjs [framesDir] [outDir]
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -41,9 +41,9 @@ const inputs = ['-y', '-loop', '1', '-t', String(INTRO), '-i', join(dir, 'intro.
 execFileSync('ffmpeg', [...inputs, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-profile:v', 'high', join(dir, 'video.mp4')], { stdio: 'inherit' });
 execFileSync('ffmpeg', [...inputs, '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuv420p', '-crf', '38', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', join(dir, 'video.webm')], { stdio: 'inherit' });
 
-// Music across the whole video, plates included, faded in and out and normalized to -18 LUFS in two passes.
-execFileSync('python3', ['-I', join(here, 'music.py'), duration.toFixed(3), join(dir, 'music.wav')], { stdio: 'inherit' });
-const fades = `afade=t=in:d=2,afade=t=out:st=${(duration - 3).toFixed(2)}:d=3`;
+// The soundtrack starts with the intro plate and rings through the outro; only the cut at the end gets a short fade.
+execFileSync('ffmpeg', ['-y', '-i', join(here, 'soundtrack.opus'), '-t', duration.toFixed(3), '-ar', '48000', join(dir, 'music.wav')], { stdio: 'inherit' });
+const fades = `afade=t=out:st=${(duration - 0.5).toFixed(2)}:d=0.5`;
 const loudness = 'loudnorm=I=-18:TP=-2:LRA=7';
 const { stderr } = spawnSync('ffmpeg', ['-hide_banner', '-i', join(dir, 'music.wav'), '-af', `${fades},${loudness}:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' });
 const m = JSON.parse(stderr.slice(stderr.lastIndexOf('{'), stderr.lastIndexOf('}') + 1));
