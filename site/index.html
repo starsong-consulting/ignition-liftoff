@@ -37,10 +37,10 @@
   <figure class="demo">
     <div class="window">
       <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-      <video id="demo" controls playsinline preload="metadata" poster="media/poster.jpg" width="1440" height="810" aria-describedby="demo-caption">
-        <source src="media/demo.mp4" type="video/mp4">
-        <track kind="chapters" src="media/chapters.vtt" srclang="en" label="Chapters" default>
-        <a href="media/demo.mp4">Download the demo video</a>
+      <video id="demo" controls playsinline preload="metadata" poster="{{media.poster}}" width="1440" height="810" aria-describedby="demo-caption">
+        <source src="{{media.video}}" type="video/mp4">
+        <track kind="chapters" src="{{media.chapters}}" srclang="en" label="Chapters" default>
+        <a href="{{media.video}}">Download the demo video</a>
       </video>
       <ol class="chapters" aria-label="Chapters">{{chapters}}</ol>
     </div>

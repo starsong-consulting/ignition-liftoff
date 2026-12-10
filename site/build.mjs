@@ -1,5 +1,6 @@
 // Builds the landing page into _site: fills in the latest release's downloads and the demo chapters,
 // and copies the icon and the README screenshots. Usage: node site/build.mjs [outDir]
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,7 +59,9 @@ const chapters = JSON.parse(readFileSync(join(site, 'media/chapters.json'), 'utf
   .map(({ at, title }, i) => `<li><button type="button" data-at="${at}"${i === 0 ? ' aria-current="true"' : ''}><span>${escape(title)}</span><time datetime="PT${Math.floor(at)}S">${clock(at)}</time></button></li>`)
   .join('');
 
-const values = { version, site: pageUrl, chapters, 'downloads.mac': downloads.mac, 'downloads.windows': downloads.windows, 'downloads.linux': downloads.linux };
+// Media URLs carry a content hash, so a new recording is not hidden behind a cached old one.
+const hashed = (file) => `${file}?v=${createHash('sha256').update(readFileSync(join(site, file))).digest('hex').slice(0, 10)}`;
+const values = { 'media.video': hashed('media/demo.mp4'), 'media.poster': hashed('media/poster.jpg'), 'media.chapters': hashed('media/chapters.vtt'), version, site: pageUrl, chapters, 'downloads.mac': downloads.mac, 'downloads.windows': downloads.windows, 'downloads.linux': downloads.linux };
 const html = readFileSync(join(site, 'index.html'), 'utf8').replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
   if (!(key in values)) throw new Error(`unknown placeholder ${key}`);
   return values[key];
