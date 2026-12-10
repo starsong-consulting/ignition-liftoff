@@ -178,7 +178,7 @@ await wait(600);
 await click(sidebar('/channel/design-review'), 1100);
 await click(sidebar('/channel/telemetry'), 1400);
 
-await caption('Switch the open mode to "In a new pane"', 'Open in new panes');
+await caption('Switch the open mode to "In a new pane"', 'New panes');
 await click(group('launch-control').getByRole('button', { name: 'Pane options' }), 800);
 await click(page.getByRole('menuitem', { name: 'In a new pane' }), 600);
 await click(sidebar('/channel/ground-ops'), 1400);

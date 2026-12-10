@@ -28,4 +28,8 @@ node scripts/demo/encode.mjs /tmp/il-demo /tmp/il-demo/out
 cp /tmp/il-demo/out/{demo.mp4,poster.jpg,chapters.vtt,chapters.json} site/media/
 ```
 
-`record.mjs` captures JPEG frames over the DevTools screencast, with a drawn cursor, a chip that follows drags, and captions. `encode.mjs` turns them into an H.264 MP4 (and a VP9 WebM), a poster and the chapter files. `POSTER_AT=<seconds>` picks another poster frame.
+`record.mjs` captures JPEG frames over the DevTools screencast, with a drawn cursor, a chip that follows drags, and captions. `encode.mjs` turns them into an H.264 MP4 with AAC audio at 112 kbps (and a VP9 WebM with Opus), a poster and the chapter files. `POSTER_AT=<seconds>` picks another poster frame. It needs Python 3 with NumPy and SciPy for the music.
+
+## Music
+
+`music.py` synthesizes the soundtrack from sine oscillators: pads over a D major progression at 66 bpm, a soft bass, a sparse FM bell arpeggio and a noise-based reverb. It uses no samples or third-party material, so the soundtrack is original work, covered by this repository's MIT license, and needs no credit. `encode.mjs` makes it as long as the video, fades it in over 2 seconds and out over 3, and normalizes it to -18 LUFS (true peak -2 dBTP) with two `loudnorm` passes.
