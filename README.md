@@ -77,6 +77,8 @@ The **⋮** button next to them has more layouts:
 - **One pane per room** splits every tab out into its own pane, in a grid.
 - **Equalize pane sizes**, **Equal column widths** and **Equal row heights** even out the sizes without changing the layout.
 
+![The More layouts menu in the sidebar](docs/images/more-layouts.png)
+
 In a narrow sidebar, all of these sit behind a single button. Each pane's **⋮** menu has the common layouts too, along with moving the current tab into a new pane on the right or below.
 
 When the window is too small for every pane to stay at least 320 by 220 pixels, the panes that do not fit fold into tabs. They unfold again when there is room.
