@@ -42,11 +42,9 @@
         <track kind="chapters" src="media/chapters.vtt" srclang="en" label="Chapters" default>
         <a href="media/demo.mp4">Download the demo video</a>
       </video>
+      <ol class="chapters" aria-label="Chapters">{{chapters}}</ol>
     </div>
-    <figcaption id="demo-caption">
-      <span class="visually-hidden">A one-minute demo without sound. Chapters:</span>
-      <ol class="chapters">{{chapters}}</ol>
-    </figcaption>
+    <figcaption id="demo-caption" class="visually-hidden">A one-minute demo with quiet music. The chapter tabs under the video jump to each part.</figcaption>
   </figure>
 
   <svg class="pad" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">

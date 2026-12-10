@@ -30,14 +30,23 @@ chapterButtons.forEach((button) =>
     video.play();
   })
 );
-video.addEventListener('timeupdate', () => {
-  const current = chapterButtons
-    .filter((button) => Number(button.dataset.at) <= video.currentTime + 0.05)
-    .at(-1);
-  chapterButtons.forEach((button) =>
-    button.setAttribute('aria-current', String(button === current))
-  );
-});
+const strip = document.querySelector('.chapters');
+const showChapter = () => {
+  const index = Math.max(0, chapterButtons.findLastIndex((button) => Number(button.dataset.at) <= video.currentTime + 0.05));
+  const current = chapterButtons[index];
+  const from = index === 0 ? 0 : Number(current.dataset.at);
+  const to = Number(chapterButtons[index + 1]?.dataset.at ?? video.duration);
+  current.style.setProperty('--progress', `${Math.min(100, Math.max(0, ((video.currentTime - from) / (to - from)) * 100))}%`);
+  if (current.getAttribute('aria-current') === 'true') return;
+  chapterButtons.forEach((button) => button.setAttribute('aria-current', String(button === current)));
+  // Keep the playing chapter visible in the scrolling strip, without scrolling the page.
+  const tab = current.parentElement;
+  if (tab.offsetLeft < strip.scrollLeft || tab.offsetLeft + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+    strip.scrollTo({ left: tab.offsetLeft - 16, behavior: 'smooth' });
+  }
+};
+video.addEventListener('timeupdate', showChapter);
+video.addEventListener('seeked', showChapter);
 
 document.querySelectorAll('.copy').forEach((button) =>
   button.addEventListener('click', async () => {

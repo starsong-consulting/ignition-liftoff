@@ -55,7 +55,7 @@ const downloads = Object.fromEntries(
 
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 const chapters = JSON.parse(readFileSync(join(site, 'media/chapters.json'), 'utf8'))
-  .map(({ at, title }) => `<li><button type="button" data-at="${at}">${escape(title)}<time datetime="PT${Math.floor(at)}S">${clock(at)}</time></button></li>`)
+  .map(({ at, title }, i) => `<li><button type="button" data-at="${at}"${i === 0 ? ' aria-current="true"' : ''}><span>${escape(title)}</span><time datetime="PT${Math.floor(at)}S">${clock(at)}</time></button></li>`)
   .join('');
 
 const values = { version, site: pageUrl, chapters, 'downloads.mac': downloads.mac, 'downloads.windows': downloads.windows, 'downloads.linux': downloads.linux };
