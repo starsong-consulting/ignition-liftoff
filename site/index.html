@@ -25,13 +25,13 @@
       <img src="icon.svg" alt="" width="88" height="88">
       <h1>Ignition Liftoff</h1>
     </div>
-    <p class="lede">A desktop client for Rocket.Chat that keeps several rooms and threads open side by side, in panes you can split, drag and rearrange.</p>
+    <p class="lede">A Rocket.Chat desktop client that shows several rooms and threads at once, in panes you can split, drag and rearrange.</p>
     <nav class="get" aria-label="Download">
       <a class="button" data-os="mac" href="#mac">Download for macOS</a>
       <a class="button" data-os="windows" href="#windows">Download for Windows</a>
       <a class="button" data-os="linux" href="#linux">Download for Linux</a>
     </nav>
-    <p class="facts">Version {{version}}. Works with Rocket.Chat servers 8.9 and newer. Free and open source under the MIT license.</p>
+    <p class="facts">Version {{version}}, for Rocket.Chat servers 8.9 and newer.<br>Free and open source, MIT license.</p>
   </div>
 
   <figure class="demo">
@@ -72,10 +72,15 @@
 </header>
 
 <main id="main">
-  <section class="intro" aria-labelledby="who">
-    <h2 id="who">Who it is for</h2>
-    <p>Ignition Liftoff is for people who follow several conversations at once: a support queue next to an incident channel, a project room next to its busiest thread. Every room you open lives in a pane, every pane can hold tabs, and the layout is saved per user, so it comes back after a restart.</p>
-    <p>It is built on the Rocket.Chat desktop app and ships its own copy of the Rocket.Chat web client with a pane workspace added. It installs next to the stock Rocket.Chat app, with its own settings folder, and never updates itself.</p>
+  <section class="intro" aria-label="About">
+    <div>
+      <h2>Who it is for</h2>
+      <p>People who follow several conversations at once: a support queue next to an incident channel, a project room next to its busiest thread. Every room opens in a pane, a pane can hold tabs, and your layout comes back after a restart.</p>
+    </div>
+    <div>
+      <h2>What it is</h2>
+      <p>The Rocket.Chat desktop app with its own copy of the Rocket.Chat web client, extended with panes. It installs next to the stock app, keeps its own settings and never updates itself.</p>
+    </div>
   </section>
 
   <section class="download" id="download" aria-labelledby="download-heading">
@@ -139,7 +144,7 @@
               <dt>In a new pane</dt><dd>Opens it in a new pane to the right of the focused one.</dd>
               <dt>In place of the current room</dt><dd>Replaces the room the focused pane shows, like the stock client.</dd>
             </dl>
-            <p>A room that is already open just gets focus.</p>
+            <p>If the room is already open, its tab gets focus instead.</p>
             <figure><img src="images/pane-menu.png" width="1600" height="900" loading="lazy" alt="The pane menu, with the three open modes listed under Open rooms."></figure>
           </div>
         </section>
@@ -190,7 +195,7 @@
         <section class="pane" id="narrow-windows" aria-labelledby="h-narrow">
           <h3 class="tab" id="h-narrow">Narrow windows</h3>
           <div class="pane-body">
-            <p>Every pane needs at least 320 by 220 pixels. When the window gets too small for that, the panes that do not fit fold into tabs of one pane. They unfold again when there is room, because the layout itself stays as you left it.</p>
+            <p>Every pane needs at least 320 by 220 pixels. When the window gets too small, the panes that do not fit fold into tabs of one pane. Make the window larger and they unfold again: the layout itself does not change.</p>
           </div>
         </section>
 
@@ -198,7 +203,7 @@
           <h3 class="tab" id="h-sso">Logging in with SSO</h3>
           <div class="pane-body">
             <p>Some login methods finish in your web browser, which then sends you back to the desktop app through a <code>rocketchat://</code> link. Ignition Liftoff registers for these links when it starts.</p>
-            <p>If you also use the stock Rocket.Chat app, whichever of the two started last receives the link. Start Ignition Liftoff again before you log in.</p>
+            <p>If you also use the stock Rocket.Chat app, the link goes to whichever of the two started last. Start Ignition Liftoff again before you log in.</p>
           </div>
         </section>
 
@@ -214,14 +219,23 @@
 </main>
 
 <footer class="footer">
-  <div>
-    <h2>Source</h2>
-    <ul>
-      <li><a href="https://github.com/starsong-consulting/ignition-liftoff">starsong-consulting/ignition-liftoff</a>: the desktop app, a fork of the Rocket.Chat desktop app</li>
-      <li><a href="https://github.com/teal-bauer/Rocket.Chat-panes">teal-bauer/Rocket.Chat-panes</a>: the web client with panes, a fork of Rocket.Chat</li>
-    </ul>
+  <div class="footer-cols">
+    <div>
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://github.com/starsong-consulting/ignition-liftoff">starsong-consulting/ignition-liftoff</a>: the desktop app, a fork of the Rocket.Chat desktop app</li>
+        <li><a href="https://github.com/teal-bauer/Rocket.Chat-panes">teal-bauer/Rocket.Chat-panes</a>: the web client with panes, a fork of Rocket.Chat</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Credits</h2>
+      <ul>
+        <li>Music in the demo: <cite>Ignition Liftoff (Theme)</cite> by <a href="https://sternwerk.net/">Sternwerk</a></li>
+        <li>Set in B612 and Source Serif 4, both under the SIL Open Font License</li>
+      </ul>
+    </div>
   </div>
-  <p>Ignition Liftoff is based on Rocket.Chat. It is not an official Rocket.Chat product. MIT license. Demo music: Ignition Liftoff (Theme), by Sternwerk. Set in B612 and Source Serif 4, both under the SIL Open Font License. This page sets no cookies and loads nothing from other sites.</p>
+  <p>Ignition Liftoff is based on Rocket.Chat and is not an official Rocket.Chat product. MIT license. This page sets no cookies and loads nothing from other sites.</p>
 </footer>
 </body>
 </html>

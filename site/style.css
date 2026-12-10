@@ -75,7 +75,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 3px solid var(--flame);
+  outline: 3px solid var(--signal);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -100,6 +100,24 @@ kbd {
   border-bottom-width: 2px;
   border-radius: 4px;
   background: #fff;
+}
+/* The flame ring is too faint on paper (1.7:1), so it is only used on the dark parts of the page. */
+.hero :focus-visible,
+.footer :focus-visible,
+.rooms :focus-visible,
+.command :focus-visible {
+  outline-color: var(--flame);
+}
+h1,
+h2,
+.lede,
+.facts {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 .skip {
   position: absolute;
@@ -349,17 +367,21 @@ main h2 {
   letter-spacing: -0.01em;
 }
 .intro {
-  padding: 2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 4rem;
+  padding: 2.5rem 0 0;
+}
+.intro h2 {
+  font-size: var(--step-2);
 }
 .intro p {
-  max-width: 38rem;
-}
-.intro h2 + p {
-  margin-top: 1rem;
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
 }
 
 .download {
-  padding: 4.5rem 0 0;
+  padding: 5rem 0 0;
 }
 .download-note {
   max-width: 40rem;
@@ -569,14 +591,19 @@ main h2 {
   margin-left: auto;
   margin-right: auto;
 }
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 4rem;
+}
 .footer h2 {
-  font-size: var(--step-2);
+  font-size: var(--step-1);
   color: #fff;
 }
 .footer ul {
   list-style: none;
   padding: 0;
-  margin: 0.75rem auto 0;
+  margin: 0.75rem 0 0;
 }
 .footer li + li {
   margin-top: 0.4rem;
@@ -585,17 +612,15 @@ main h2 {
   color: #fff;
   font-family: var(--display);
 }
-.footer p {
-  margin-top: 2rem;
-  max-width: 46rem;
-  margin-left: 0;
-  color: var(--booster);
+.footer cite {
+  font-style: italic;
+  color: #fff;
 }
 .footer > p {
-  margin-left: auto;
-}
-.footer p {
-  max-width: 68rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(169, 194, 255, 0.2);
+  color: var(--booster);
 }
 
 @media (max-width: 60rem) {
@@ -616,6 +641,10 @@ main h2 {
   }
   .rooms {
     position: static;
+  }
+  .intro,
+  .footer-cols {
+    grid-template-columns: 1fr;
   }
   .rooms ul {
     display: flex;
