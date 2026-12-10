@@ -18,15 +18,31 @@ const list = frames.flatMap((frame, i) => [`file '${join(dir, frame.file)}'`, `d
 list.push(`file '${join(dir, frames.at(-1).file)}'`);
 writeFileSync(join(dir, 'concat.txt'), `${list.join('\n')}\n`);
 
-// Frames from a narrowed window are smaller; they sit on the left of a dark backdrop.
-const filter = `scale=w='min(iw,${width})':h=-2,pad=${width}:${height}:0:(oh-ih)/2:color=0x141a42,fps=30,format=yuv420p`;
-const input = ['-y', '-f', 'concat', '-safe', '0', '-i', join(dir, 'concat.txt'), '-vf', filter];
-execFileSync('ffmpeg', [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-tune', 'stillimage', '-an', join(dir, 'video.mp4')], { stdio: 'inherit' });
-execFileSync('ffmpeg', [...input, '-c:v', 'libvpx-vp9', '-crf', '38', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', '-an', join(dir, 'video.webm')], { stdio: 'inherit' });
+// The demo sits between two title plates and crossfades into and out of them.
+const INTRO = 2.75;
+const OUTRO = 3;
+const FADE = 0.5;
+const here = dirname(fileURLToPath(import.meta.url));
+execFileSync('node', [join(here, 'plates.mjs'), dir], { stdio: 'inherit' });
+const demoLength = end - t0;
+const shift = INTRO - FADE;
+const duration = INTRO + demoLength + OUTRO - 2 * FADE;
 
-// Music as long as the video, faded in and out, normalized to -18 LUFS in two passes.
-const duration = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', join(dir, 'video.mp4')]).toString());
-execFileSync('python3', ['-I', join(dirname(fileURLToPath(import.meta.url)), 'music.py'), String(duration), join(dir, 'music.wav')], { stdio: 'inherit' });
+// Frames from a narrowed window are smaller; they sit on the left of a dark backdrop.
+const same = 'fps=30,format=yuv420p,setsar=1,settb=AVTB';
+const graph = [
+	`[0:v]${same}[intro]`,
+	`[1:v]scale=w='min(iw,${width})':h=-2,pad=${width}:${height}:0:(oh-ih)/2:color=0x141a42,${same}[demo]`,
+	`[2:v]${same}[outro]`,
+	`[intro][demo]xfade=transition=fade:duration=${FADE}:offset=${shift}[a]`,
+	`[a][outro]xfade=transition=fade:duration=${FADE}:offset=${(shift + demoLength - FADE).toFixed(3)}[v]`,
+].join(';');
+const inputs = ['-y', '-loop', '1', '-t', String(INTRO), '-i', join(dir, 'intro.png'), '-f', 'concat', '-safe', '0', '-i', join(dir, 'concat.txt'), '-loop', '1', '-t', String(OUTRO), '-i', join(dir, 'outro.png'), '-filter_complex', graph, '-map', '[v]', '-an'];
+execFileSync('ffmpeg', [...inputs, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-tune', 'stillimage', join(dir, 'video.mp4')], { stdio: 'inherit' });
+execFileSync('ffmpeg', [...inputs, '-c:v', 'libvpx-vp9', '-crf', '38', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', join(dir, 'video.webm')], { stdio: 'inherit' });
+
+// Music across the whole video, plates included, faded in and out and normalized to -18 LUFS in two passes.
+execFileSync('python3', ['-I', join(here, 'music.py'), duration.toFixed(3), join(dir, 'music.wav')], { stdio: 'inherit' });
 const fades = `afade=t=in:d=2,afade=t=out:st=${(duration - 3).toFixed(2)}:d=3`;
 const loudness = 'loudnorm=I=-18:TP=-2:LRA=7';
 const { stderr } = spawnSync('ffmpeg', ['-hide_banner', '-i', join(dir, 'music.wav'), '-af', `${fades},${loudness}:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' });
@@ -37,12 +53,15 @@ const mux = (video, codec, file) =>
 mux('video.mp4', ['-c:a', 'aac', '-b:a', '112k'], 'demo.mp4');
 mux('video.webm', ['-c:a', 'libopus', '-b:a', '96k'], 'demo.webm');
 
-// By default the poster is the last moment before the window narrows: a room, its thread and two more panes.
-const posterAt = Number(process.env.POSTER_AT ?? (chapters.find((c) => c.title === 'Narrow windows')?.at ?? 1) - 1);
-execFileSync('ffmpeg', ['-y', '-ss', String(posterAt), '-i', join(out, 'demo.mp4'), '-frames:v', '1', '-q:v', '3', join(out, 'poster.jpg')], { stdio: 'inherit' });
+// Chapter times move by the intro, so seeking lands on the same moment of the demo.
+const shifted = chapters.map((c) => ({ ...c, at: c.at + shift }));
+
+// By default the poster is the last moment before the window narrows: every room in a pane of its own.
+const posterAt = Number(process.env.POSTER_AT ?? (shifted.find((c) => c.title === 'Narrow windows')?.at ?? 1) - 1);
+execFileSync('ffmpeg', ['-y', '-ss', String(posterAt), '-i', join(out, 'demo.mp4'), '-frames:v', '1', '-q:v', '3', '-update', '1', join(out, 'poster.jpg')], { stdio: 'inherit' });
 
 const vttTime = (s) => new Date(s * 1000).toISOString().slice(11, 23);
-const marks = chapters.map((c, i) => ({ ...c, until: chapters[i + 1]?.at ?? end - t0 }));
+const marks = shifted.map((c, i) => ({ ...c, until: shifted[i + 1]?.at ?? duration }));
 writeFileSync(join(out, 'chapters.vtt'), `WEBVTT\n\n${marks.map((c) => `${vttTime(c.at)} --> ${vttTime(c.until)}\n${c.title}`).join('\n\n')}\n`);
 writeFileSync(join(out, 'chapters.json'), JSON.stringify(marks.map(({ at, title }) => ({ at: Math.round(at * 10) / 10, title }))));
 console.log(marks.map((c) => `${c.at.toFixed(1)} ${c.title}`).join('\n'));
