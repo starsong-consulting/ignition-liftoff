@@ -1,4 +1,4 @@
-// Records the pane demo against the local stack (see README.md) as JPEG frames plus timing, for encode.sh.
+// Records the pane demo against the local stack (see README.md) as JPEG frames plus timing, for encode.mjs.
 // Usage: node scripts/demo/record.mjs [outDir]
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -19,7 +19,10 @@ const subs = (await api('GET', 'subscriptions.get')).update;
 const R = Object.fromEntries(subs.map((s) => [s.name, s.rid]));
 const keep = ['launch-control', 'ground-ops', 'telemetry', 'design-review', 'mira'];
 for (const s of subs) {
-	if (s.t !== 'd') await api('POST', 'subscriptions.read', { rid: s.rid });
+	if (keep.includes(s.name)) {
+		if (s.open === false) await api('POST', 'rooms.open', { roomId: s.rid });
+		await api('POST', 'subscriptions.read', { roomId: s.rid });
+	}
 	if (!keep.includes(s.name)) await api('POST', 'rooms.hide', { roomId: s.rid });
 }
 await api('POST', 'users.setPreferences', { data: { themeAppearence: 'light' } });
@@ -34,7 +37,7 @@ const overlay = () => {
 			#demo-chip{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;padding:4px 10px;border-radius:6px;background:#1d74f5;color:#fff;font:600 14px/1.4 system-ui,sans-serif;opacity:0;transform:translate(-200px,-200px);box-shadow:0 4px 12px rgba(0,0,0,.25)}
 			.demo-ripple{position:fixed;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid #ff7a2e;z-index:2147483645;pointer-events:none;animation:demo-ripple .5s ease-out forwards}
 			@keyframes demo-ripple{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
-			#demo-caption{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483644;pointer-events:none;max-width:90vw;padding:12px 22px;border-radius:12px;background:rgba(20,26,66,.92);color:#fff;font:600 22px/1.3 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .25s;white-space:nowrap}
+			#demo-caption{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483644;pointer-events:none;max-width:90vw;padding:12px 22px;border-left:4px solid #ffab3d;border-radius:3px;background:rgba(17,26,70,.96);color:#fff;font:500 24px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;transition:opacity .25s;white-space:nowrap}
 			#demo-caption.on{opacity:1}`;
 		document.head.append(style);
 		const cursor = document.createElement('div');
@@ -149,11 +152,11 @@ const caption = async (text, chapter) => {
 	await page.evaluate((t) => window.__caption(t), text);
 };
 const sidebar = (href) => page.locator(`a[href="${href}"]`).first();
-const group = (tab) => page.locator('[data-pane-group]').filter({ has: page.locator(`[title="${tab}"]`) }).first();
+const group = (tab) => page.locator('[data-pane-group]').filter({ has: page.locator('.pane-tab__name').filter({ hasText: tab }) }).first();
 // The whole pane, tab bar and body, of the pane that has a tab with this title.
 const paneBox = (tab) =>
 	page.evaluate((title) => {
-		const bar = [...document.querySelectorAll('[data-pane-group]')].find((g) => g.querySelector(`[title="${title}"]`)).getBoundingClientRect();
+		const bar = [...document.querySelectorAll('[data-pane-group]')].find((g) => [...g.querySelectorAll('[role="tab"]')].some((tab) => tab.querySelector('.pane-tab__name')?.textContent === title)).getBoundingClientRect();
 		const body = [...document.querySelectorAll('[data-pane-view]')].map((v) => v.getBoundingClientRect()).find((b) => Math.abs(b.left - bar.left) < 2 && Math.abs(b.top - bar.bottom) < 2);
 		return { x: bar.left, y: bar.top, width: bar.width, height: body.bottom - bar.top };
 	}, tab);
@@ -173,17 +176,20 @@ await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: 
 const t0 = Date.now() / 1000;
 await wait(800);
 
-await caption('Click a room in the sidebar: it opens as a new tab', 'Open as tabs');
+await caption('Open rooms as tabs. Unread counts stay in view.', 'Room tabs');
 await wait(600);
 await click(sidebar('/channel/design-review'), 1100);
-await click(sidebar('/channel/telemetry'), 1400);
+await click(sidebar('/channel/telemetry'), 350);
+await api('POST', 'subscriptions.unread', { roomId: R['design-review'] });
+await page.locator('[role="tab"][title="design-review"]').getByText('1', { exact: true }).waitFor({ timeout: 5000 });
+await wait(1050);
 
-await caption('Switch the open mode to "In a new pane"', 'New panes');
+await caption('Choose "In a new pane" to open rooms side by side.', 'New panes');
 await click(group('launch-control').getByRole('button', { name: 'Pane options' }), 800);
 await click(page.getByRole('menuitem', { name: 'In a new pane' }), 600);
 await click(sidebar('/channel/ground-ops'), 1400);
 
-await caption('Open a thread in a pane of its own', 'Threads');
+await caption('Keep a thread open beside its channel.', 'Threads');
 await click(page.locator('[data-pane-group] [title="launch-control"]').first(), 800);
 const message = page.locator('[data-pane-view] [role="listitem"]').filter({ hasText: 'Fuel loading starts' }).first();
 const m = await center(message);
@@ -191,51 +197,43 @@ await glide(m.x, m.y);
 await wait(400);
 await click(message.getByRole('button', { name: 'More', exact: true }), 600);
 await click(page.getByRole('menuitem', { name: 'Open thread in new pane' }), 2200);
-await click(page.getByRole('button', { name: /^Close Thread in/ }).first(), 900);
+await click(page.getByRole('button', { name: /^Close Thread in/ }).first(), 250);
+await glide(220, 390, 450);
+await wait(300);
 
-await caption('Drag a room to the side of a pane to split it', 'Drag and drop');
+await caption('Drag a room to an edge to split the pane.', 'Split a pane');
 const right = await paneBox('ground-ops');
 await drag(page.locator('a[href^="/direct/"]').first(), { x: right.x + right.width / 2, y: right.y + right.height - 90 }, 1300);
-await caption('Or drop it on a tab bar to add a tab');
+await caption('Drop a tab onto another pane to move it.');
 const target = await paneBox('ground-ops');
 await drag(page.locator('[data-pane-group] [title="telemetry"]').first(), { x: target.x + target.width * 0.6, y: target.y + 16 }, 1300);
 
-await caption('Drag the empty part of a tab bar to move the whole pane', 'Moving panes');
+await caption('Drag the tab bar to move the whole group.', 'Move a group');
 const bar = await group('ground-ops').getByRole('tablist').boundingBox();
 const left = await paneBox('launch-control');
 await drag(group('ground-ops').getByRole('tablist'), { x: left.x + 50, y: left.y + left.height / 2 }, 1500, { x: bar.x + bar.width - 40, y: bar.y + bar.height / 2 });
 
-await caption('Columns, Rows and Grid keep each pane\'s tabs together', 'Arranging');
+await caption('Switch layouts without splitting up your tabs.', 'Layouts');
 await wait(500);
 for (const name of ['Arrange as rows', 'Arrange as grid', 'Arrange as columns']) await click(page.getByRole('button', { name, exact: true }), 1200);
-await caption('More layouts: focused pane large, others beside');
+await caption('Give the focused room more space.');
 await click(page.getByRole('button', { name: 'More layouts', exact: true }), 700);
 await click(page.getByRole('menuitem', { name: 'Focused pane large, others beside' }), 1500);
-await caption('Tabs gathers every room into one pane');
+await caption('Gather every room into one tab bar.');
 await click(page.getByRole('button', { name: 'Gather all in one pane', exact: true }), 1300);
-await caption('From one pane, Grid gives every room a pane of its own');
+await caption('Or give each room its own pane.');
 await click(page.getByRole('button', { name: 'Arrange as grid', exact: true }), 1700);
 
-await caption('Narrow the window: panes that do not fit fold into tabs', 'Narrow windows');
+await caption('Collapse the sidebar to make room for more chat.', 'Unread rooms');
+await click(page.locator('[title^="Hide the sidebar"]'), 950);
+const design = page.locator('[role="tab"][title="design-review"]');
+await click(design.locator('.pane-tab__close'), 700);
+await api('POST', 'subscriptions.unread', { roomId: R['design-review'] });
+await caption('The bell lists unread rooms outside your tabs.');
+await click(page.locator('[title^="Unread rooms"]'), 1400);
+await click(page.getByRole('menuitem', { name: /design-review/ }), 1100);
 await page.mouse.move(-10, -10);
-// The workspace measures itself, so narrowing the app root stands in for narrowing the window.
-const narrow = (w) =>
-	page.evaluate((width) => {
-		document.documentElement.style.background = '#141a42';
-		document.getElementById('demo-cursor').style.opacity = '0';
-		document.body.style.background = 'transparent';
-		Object.assign(document.getElementById('react-root').style, { width: `${width}px`, overflow: 'hidden', boxShadow: '8px 0 24px rgba(0,0,0,.4)' });
-	}, w);
-for (let w = W; w >= 900; w -= 20) {
-	await narrow(w);
-	await wait(25);
-}
-await wait(1800);
-for (let w = 900; w <= W; w += 30) {
-	await narrow(w);
-	await wait(25);
-}
-await wait(1400);
+await page.evaluate(() => { document.getElementById('demo-cursor').style.opacity = '0'; });
 await caption('');
 await wait(600);
 

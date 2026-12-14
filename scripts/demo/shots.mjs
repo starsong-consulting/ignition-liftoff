@@ -12,7 +12,7 @@ for (const s of subs) if (!keep.includes(s.name)) await api('POST', 'rooms.hide'
 const dm = await api('POST', 'im.create', { username: 'mira' });
 const R = Object.fromEntries(subs.map((s) => [s.name, s.rid]));
 const tm = (await api('GET', `channels.messages?roomId=${R['launch-control']}&count=100`)).messages.find((m) => m.msg.startsWith('Fuel loading'))._id;
-await api('POST', 'subscriptions.read', { rid: R['design-review'] });
+await api('POST', 'subscriptions.read', { roomId: R['design-review'] });
 const theme = (v) => api('POST', 'users.setPreferences', { data: { themeAppearence: v } });
 const g = (views, active = views[0]) => ({ type: 'group', id: crypto.randomUUID(), views, active });
 const layouts = {
@@ -21,7 +21,7 @@ const layouts = {
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/home/teal/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome' });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
-const out = new URL('../../docs/images', import.meta.url).pathname;
+const out = process.argv[2] ?? new URL('../../docs/images', import.meta.url).pathname;
 const ready = async () => { await page.locator('[data-pane-group]').first().waitFor({ timeout: 60000 }); await page.waitForTimeout(3500); await page.locator("[data-pane-view] header").first().waitFor(); await page.waitForTimeout(4000); await page.getByRole('button', { name: 'Cancel', exact: true }).click({ timeout: 2000 }).catch(() => {}); await page.mouse.move(800, 5); };
 const load = async (name) => { await page.evaluate(({ k, v }) => localStorage.setItem(k, JSON.stringify(v)), { k: `rc-panes:${a.userId}`, v: layouts[name] }); await page.goto(`${WEB}/channel/launch-control`); await ready(); };
 await page.goto(`${WEB}/channel/launch-control`, { timeout: 120000 });
@@ -61,5 +61,14 @@ await page.screenshot({ path: `${out}/thread-pane.png` });
 await theme('dark');
 await load('hero');
 await page.screenshot({ path: `${out}/panes-dark.png` });
+await page.locator('[title^="Hide the sidebar"]').click();
+await api('POST', 'subscriptions.unread', { roomId: R['design-review'] });
+await api('POST', 'subscriptions.unread', { roomId: R.mira });
+await page.locator('[title^="Unread rooms"]').click();
+await page.getByRole('menuitem', { name: /Mira/ }).waitFor();
+await page.mouse.move(500, 610);
+await page.waitForTimeout(500);
+await page.screenshot({ path: `${out}/unread-rooms.png` });
+for (const roomId of [R['design-review'], R.mira]) await api('POST', 'subscriptions.read', { roomId });
 await theme('auto');
 await browser.close();

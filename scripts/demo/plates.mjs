@@ -29,8 +29,8 @@ p { margin: 0; }
 </style><body>${body}</body>`;
 
 const plates = {
-  intro: `<img src="${icon}" alt=""><h1>Ignition Liftoff</h1><p class="tagline">Rocket.Chat with rooms and threads side by side, in panes.</p>`,
-  outro: `<img src="${icon}" alt=""><h1>Ignition Liftoff</h1><p class="works">Works with Rocket.Chat 8.9+</p><p class="url">starsong-consulting.github.io/ignition-liftoff</p>`,
+  intro: `<img src="${icon}" alt=""><h1>Ignition Liftoff</h1><p class="tagline">Keep Rocket.Chat rooms and threads side by side.</p>`,
+  outro: `<img src="${icon}" alt=""><h1>Ignition Liftoff</h1><p class="works">For macOS, Windows and Linux · Rocket.Chat 8.9+</p><p class="url">starsong-consulting.github.io/ignition-liftoff</p>`,
 };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/home/teal/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome' });
