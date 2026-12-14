@@ -97,7 +97,7 @@ A workspace's context menu in the server list switches between the bundled clien
 
 Ignition Liftoff has two parts:
 
-- the web client with panes, a fork of Rocket.Chat at [teal-bauer/Rocket.Chat-panes](https://github.com/teal-bauer/Rocket.Chat-panes) (branch `panes-spike`)
+- the web client with panes, a fork of Rocket.Chat at [starsong-consulting/ignition-liftoff-web-ui](https://github.com/starsong-consulting/ignition-liftoff-web-ui/tree/panes-spike) (branch `panes-spike`)
 - this desktop app, a fork of [Rocket.Chat.Electron](https://github.com/RocketChat/Rocket.Chat.Electron)
 
 `web-ui.ref` pins the web client commit that a build ships.
@@ -107,7 +107,7 @@ Ignition Liftoff has two parts:
 You need Git, Node.js 24 and a recent Yarn; each repository brings its own Yarn release. Linux also needs `build-essential` and `libxss-dev`.
 
 ```sh
-git clone https://github.com/teal-bauer/Rocket.Chat-panes.git Rocket.Chat
+git clone https://github.com/starsong-consulting/ignition-liftoff-web-ui.git Rocket.Chat
 git clone https://github.com/starsong-consulting/ignition-liftoff.git
 ```
 

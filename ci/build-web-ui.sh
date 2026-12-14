@@ -8,7 +8,7 @@ ref=$(tr -d '[:space:]' < "$root/web-ui.ref")
 src=${WEB_UI_SOURCE:-$HOME/ignition-liftoff/rocket.chat}
 
 if [ ! -d "$src/.git" ]; then
-  git clone --filter=blob:none https://github.com/teal-bauer/Rocket.Chat-panes.git "$src" >&2
+  git clone --filter=blob:none https://github.com/starsong-consulting/ignition-liftoff-web-ui.git "$src" >&2
 fi
 git -C "$src" fetch --quiet origin "$ref"
 git -C "$src" checkout --quiet --detach "$ref"
