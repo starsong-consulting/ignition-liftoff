@@ -61,7 +61,7 @@ const chapters = JSON.parse(readFileSync(join(site, 'media/chapters.json'), 'utf
 
 // Media URLs carry a content hash, so a new recording is not hidden behind a cached old one.
 const hashed = (file) => `${file}?v=${createHash('sha256').update(readFileSync(join(site, file))).digest('hex').slice(0, 10)}`;
-const values = { 'media.video': hashed('media/demo.mp4'), 'media.poster': hashed('media/poster.jpg'), 'media.chapters': hashed('media/chapters.vtt'), version, site: pageUrl, chapters, 'downloads.mac': downloads.mac, 'downloads.windows': downloads.windows, 'downloads.linux': downloads.linux };
+const values = { css: hashed('style.css'), js: hashed('main.js'), 'media.video': hashed('media/demo.mp4'), 'media.poster': hashed('media/poster.jpg'), 'media.chapters': hashed('media/chapters.vtt'), version, site: pageUrl, chapters, 'downloads.mac': downloads.mac, 'downloads.windows': downloads.windows, 'downloads.linux': downloads.linux };
 const html = readFileSync(join(site, 'index.html'), 'utf8').replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
   if (!(key in values)) throw new Error(`unknown placeholder ${key}`);
   return values[key];

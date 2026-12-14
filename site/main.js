@@ -1,6 +1,7 @@
 // Puts the visitor's platform first, ties the chapter tabs to the video, and marks the guide section in view.
 
 const os = (() => {
+  if (/android|iphone|ipad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
   const platform = (
     navigator.userAgentData?.platform ||
     navigator.platform ||
@@ -8,26 +9,39 @@ const os = (() => {
   ).toLowerCase();
   if (platform.includes('mac')) return 'mac';
   if (platform.includes('win')) return 'windows';
-  if (platform.includes('linux') && !/android/i.test(navigator.userAgent))
-    return 'linux';
+  if (platform.includes('linux')) return 'linux';
   return undefined;
 })();
 
 if (os) {
   const button = document.querySelector(`.get [data-os="${os}"]`);
   button.classList.add('primary');
-  button.parentElement.prepend(button);
+  button.parentElement.querySelector('span').after(button);
   document
     .querySelector(`.platform[data-os="${os}"]`)
     .classList.add('detected');
 }
 
 const video = document.getElementById('demo');
+const play = document.querySelector('.play');
+video.controls = false;
+play.hidden = false;
+const start = () => {
+  video.controls = true;
+  play.hidden = true;
+  video.removeEventListener('click', start);
+  video.play().catch(() => video.focus());
+};
+play.addEventListener('click', () => {
+  start();
+  video.focus({ preventScroll: true });
+});
+video.addEventListener('click', start);
 const chapterButtons = [...document.querySelectorAll('.chapters button')];
 chapterButtons.forEach((button) =>
   button.addEventListener('click', () => {
     video.currentTime = Number(button.dataset.at);
-    video.play();
+    start();
   })
 );
 const strip = document.querySelector('.chapters');
@@ -42,7 +56,7 @@ const showChapter = () => {
   // Keep the playing chapter visible in the scrolling strip, without scrolling the page.
   const tab = current.parentElement;
   if (tab.offsetLeft < strip.scrollLeft || tab.offsetLeft + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) {
-    strip.scrollTo({ left: tab.offsetLeft - 16, behavior: 'smooth' });
+    strip.scrollTo({ left: tab.offsetLeft - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 };
 video.addEventListener('timeupdate', showChapter);

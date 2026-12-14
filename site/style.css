@@ -35,12 +35,12 @@
   --text: 'Source Serif 4', Georgia, serif;
   --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
 
-  --step-0: 1.1875rem; /* 19px body */
+  --step-0: 1.125rem;
   --step--1: 1rem;
   --step-1: 1.3125rem; /* 21 */
   --step-2: 1.5rem; /* 24 */
   --step-3: 2.25rem; /* 36 */
-  --step-4: clamp(2.75rem, 1.6rem + 4.6vw, 4.5rem); /* 44 to 72 */
+  --step-4: clamp(1.95rem, 7.8vw, 3.75rem);
 }
 
 *,
@@ -152,7 +152,7 @@ dd {
       rgba(255, 122, 46, 0) 70%
     ),
     linear-gradient(var(--night), var(--dusk));
-  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem 0;
+  padding: clamp(2rem, 4vw, 3.5rem) 1.25rem 0;
 }
 .hero-text {
   max-width: 46rem;
@@ -161,37 +161,44 @@ dd {
 }
 .brand {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(0.5rem, 1.4vw, 1rem);
 }
 .brand img {
-  width: clamp(4rem, 9vw, 5.5rem);
+  width: clamp(3rem, 10vw, 5rem);
   height: auto;
 }
 .brand h1 {
   font-size: var(--step-4);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.04em;
 }
 .lede {
   font-size: var(--step-1);
   line-height: 1.5;
-  margin: 1.25rem auto 0;
-  max-width: 36rem;
+  margin: 0.65rem auto 0;
+  max-width: 44rem;
   color: #e6eaff;
 }
 .get {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+  font: 400 0.9375rem var(--display);
+}
+.get span {
+  margin-right: 0.3rem;
+  color: #e6eaff;
 }
 .button {
   display: inline-block;
-  padding: 0.7rem 1.2rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--booster);
+  min-width: 7rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 5px;
+  border: 1px solid #7889bb;
   color: #fff;
   font: 700 var(--step--1) / 1.2 var(--display);
   text-decoration: none;
@@ -208,36 +215,65 @@ dd {
   background: #ffbf66;
 }
 .facts {
-  margin: 1.25rem auto 0;
-  font-size: var(--step--1);
-  color: var(--booster);
+  margin: 1rem auto 0;
+  font: 400 0.875rem/1.6 var(--display);
+  color: #c3ccf2;
+}
+.facts a {
+  color: inherit;
+  text-decoration-color: #7889bb;
 }
 
 .demo {
   position: relative;
   z-index: 2;
   max-width: 68rem;
-  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
 }
 .window {
-  border-radius: 12px;
+  border-radius: 7px;
   overflow: hidden;
   background: #1c2350;
   box-shadow:
     0 24px 60px rgba(4, 6, 30, 0.55),
     0 0 0 1px rgba(169, 194, 255, 0.25);
 }
-.window-bar {
-  display: flex;
-  gap: 7px;
-  padding: 10px 14px;
-  background: #1c2350;
+.player {
+  position: relative;
 }
-.window-bar span {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: rgba(169, 194, 255, 0.35);
+.play:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid #ffffff50;
+  border-radius: 5px;
+  background: var(--night);
+  box-shadow: 0 4px 18px #090f3240;
+  cursor: pointer;
+  font: 700 1rem var(--display);
+  color: #fff;
+}
+.play::before {
+  content: '';
+  border-block: 0.44rem solid transparent;
+  border-left: 0.72rem solid var(--flame);
+}
+.play span {
+  color: var(--booster);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.play:hover {
+  background: #28356d;
+}
+.player:has(.play:not([hidden])) video {
+  cursor: pointer;
 }
 .window video {
   width: 100%;
@@ -251,7 +287,7 @@ dd {
   position: relative;
   display: flex;
   margin: 0;
-  padding: 0 0.375rem;
+  padding: 0;
   list-style: none;
   background: #1c2350;
   border-top: 1px solid rgba(169, 194, 255, 0.18);
@@ -323,8 +359,8 @@ dd {
 .pad {
   display: block;
   width: calc(100% + 2.5rem);
-  height: clamp(9rem, 18vw, 16rem);
-  margin: clamp(1.5rem, 3vw, 2.5rem) -1.25rem 0;
+  height: clamp(5rem, 9vw, 8rem);
+  margin: 0 -1.25rem;
   position: relative;
   z-index: 1;
 }
@@ -370,7 +406,7 @@ main h2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 4rem;
-  padding: 2.5rem 0 0;
+  padding: 1.5rem 0 0;
 }
 .intro h2 {
   font-size: var(--step-2);
@@ -381,7 +417,7 @@ main h2 {
 }
 
 .download {
-  padding: 5rem 0 0;
+  padding: 3.5rem 0 0;
 }
 .download-note {
   max-width: 40rem;
@@ -410,8 +446,8 @@ main h2 {
   content: 'Your system';
   margin-left: 0.6rem;
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  background: var(--flame);
+  border-radius: 3px;
+  background: var(--line);
   color: var(--ink);
   font-size: 0.75rem;
   vertical-align: 0.35em;
@@ -424,8 +460,14 @@ main h2 {
   margin: 1rem 0;
   padding: 0;
 }
-.files li + li {
-  margin-top: 0.35rem;
+.files li {
+  padding-block: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
 }
 .files a {
   font-family: var(--display);
@@ -435,7 +477,7 @@ main h2 {
   color: var(--muted);
   font-family: var(--display);
   font-size: 0.875rem;
-  margin-left: 0.35rem;
+  font-variant-numeric: tabular-nums;
 }
 .files .minor a {
   font-weight: 400;
@@ -485,7 +527,7 @@ main h2 {
   position: sticky;
   top: 1.5rem;
   background: var(--night);
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 0.75rem 0;
 }
 .rooms ul {
@@ -530,7 +572,6 @@ main h2 {
   border: 1px solid var(--line);
   border-bottom: 0;
   border-top: 3px solid var(--line);
-  border-radius: 8px 8px 0 0;
   position: relative;
   top: 1px;
 }
@@ -540,7 +581,6 @@ main h2 {
 .pane-body {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 0 8px 8px 8px;
   padding: 1.25rem 1.5rem 1.5rem;
 }
 .pane-body > * {
@@ -661,7 +701,24 @@ main h2 {
   }
   .pane-body {
     padding: 1rem 1.1rem 1.25rem;
-    border-radius: 0 8px 8px 8px;
+  }
+  .get span {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .button {
+    min-width: 0;
+    padding-inline: 0.7rem;
+    font-size: 0.875rem;
+  }
+  .lede {
+    font-size: 1.125rem;
+  }
+  .facts {
+    font-size: 0.8125rem;
+  }
+  .demo {
+    margin-inline: -0.75rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
