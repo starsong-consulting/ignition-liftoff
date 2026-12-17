@@ -68,7 +68,9 @@ export const formatFailureDetails = (
   ];
 
   return [
-    'Rocket.Chat Desktop: server failed to load',
+    failure.kind === 'unresponsive'
+      ? 'Ignition Liftoff: workspace renderer is not responding'
+      : 'Ignition Liftoff: server failed to load',
     ...lines
       .filter(
         ([, value]) => value !== undefined && value !== null && value !== ''

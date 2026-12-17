@@ -23,7 +23,7 @@ describe('formatFailureDetails', () => {
       formatFailureDetails('https://chat.example.com/', failure, environment)
     ).toBe(
       [
-        'Rocket.Chat Desktop: server failed to load',
+        'Ignition Liftoff: server failed to load',
         'Time: 2026-11-03T12:00:00.000Z',
         'Server: https://chat.example.com/',
         'Failure: load-failed',
@@ -102,6 +102,9 @@ describe('formatFailureDetails', () => {
       }
     );
 
+    expect(details).toContain(
+      'Ignition Liftoff: workspace renderer is not responding'
+    );
     expect(details).not.toContain('App version');
     expect(details).not.toContain('Electron');
     expect(details).toContain('OS: linux');
