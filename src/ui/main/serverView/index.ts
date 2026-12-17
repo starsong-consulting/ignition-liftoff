@@ -516,9 +516,11 @@ const initializeServerWebContentsAfterAttach = (
   const isServerStillAdded = (): boolean =>
     select(({ servers }) => servers.some((server) => server.url === serverUrl));
 
-  const handleUnresponsive = (): void => {
+  const handleUnresponsive = (source: 'electron' | 'heartbeat'): void => {
     markUnresponsive(guestWebContents);
-    loggers.servers.warn(`Server view became unresponsive: ${serverUrl}`);
+    loggers.servers.warn(
+      `Server view became unresponsive (${source}): ${serverUrl}`
+    );
     if (!isServerStillAdded()) {
       return;
     }
@@ -543,7 +545,8 @@ const initializeServerWebContentsAfterAttach = (
   };
 
   const heartbeat = startHeartbeat(guestWebContents, {
-    onStall: handleUnresponsive,
+    isForeground: () => !rootWindow.isDestroyed() && rootWindow.isFocused(),
+    onStall: () => handleUnresponsive('heartbeat'),
     onRecover: handleResponsive,
   });
 
@@ -740,7 +743,9 @@ const initializeServerWebContentsAfterAttach = (
 
   guestWebContents.addListener('did-start-loading', handleDidStartLoading);
   guestWebContents.addListener('did-fail-load', handleDidFailLoad);
-  guestWebContents.addListener('unresponsive', handleUnresponsive);
+  guestWebContents.addListener('unresponsive', () =>
+    handleUnresponsive('electron')
+  );
   guestWebContents.addListener('responsive', handleResponsive);
   guestWebContents.addListener('render-process-gone', handleRenderProcessGone);
   guestWebContents.addListener('did-navigate', handleDidNavigate);

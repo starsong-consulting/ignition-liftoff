@@ -58,22 +58,21 @@ export const HEARTBEAT_INTERVAL_MS = 5_000;
 export const HEARTBEAT_TIMEOUT_MS = 15_000;
 
 type HeartbeatCallbacks = {
+  isForeground: () => boolean;
   onStall: () => void;
   onRecover: () => void;
 };
 
-// Electron's `unresponsive` only fires when an input event or navigation goes
-// unanswered, so an idle or background server view can hang unnoticed. The
-// heartbeat runs a no-op in the page's main world: it cannot complete while
-// the page's main thread is stuck, and IPC is not subject to the timer
-// throttling of hidden pages.
+// Detect a stuck foreground page before the next input event. A background
+// renderer may be paged out under load, so only count time in the foreground.
 export const startHeartbeat = (
   webContents: WebContents,
-  { onStall, onRecover }: HeartbeatCallbacks
+  { isForeground, onStall, onRecover }: HeartbeatCallbacks
 ): { reset: () => void } => {
   let pendingSince: number | null = null;
   let probe = 0;
   let stalled = false;
+  let paused = false;
 
   const reset = (): void => {
     pendingSince = null;
@@ -92,6 +91,15 @@ export const startHeartbeat = (
     // Loading the page again starts a new renderer, and the probes resume.
     if (webContents.isCrashed()) {
       return;
+    }
+
+    if (!isForeground()) {
+      paused = true;
+      return;
+    }
+    if (paused) {
+      paused = false;
+      handleResume();
     }
 
     if (pendingSince !== null) {

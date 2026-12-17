@@ -55,9 +55,12 @@ jest.mock('../../../utils/browserLauncher', () => ({
 jest.mock('../mediaPermissions', () => ({
   handleMediaPermissionRequest: jest.fn(),
 }));
+const mockFocused = jest.fn(() => true);
 jest.mock('../rootWindow', () => ({
   getRootWindow: jest.fn(() =>
     Promise.resolve({
+      isDestroyed: () => false,
+      isFocused: mockFocused,
       webContents: { addListener: jest.fn(), send: jest.fn() },
     })
   ),
@@ -131,6 +134,7 @@ describe('server view hang and crash recovery', () => {
   beforeEach(async () => {
     jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask'] });
     jest.clearAllMocks();
+    mockFocused.mockReturnValue(true);
     servers = [{ url: SERVER_URL }];
     mockSelect.mockImplementation((selector) => selector({ servers }));
 
@@ -451,6 +455,28 @@ describe('server view hang and crash recovery', () => {
 
       expect(guest.executeJavaScript).toHaveBeenCalled();
       expect(failLoadDispatches()).toHaveLength(0);
+    });
+
+    it('leaves background workspaces idle and still handles native hangs', () => {
+      mockFocused.mockReturnValue(false);
+      jest.advanceTimersByTime(HEARTBEAT_TIMEOUT_MS * 4);
+      expect(guest.executeJavaScript).not.toHaveBeenCalled();
+      expect(failLoadDispatches()).toHaveLength(0);
+      emit('unresponsive');
+      expect(failLoadDispatches()).toHaveLength(1);
+    });
+
+    it('gives a pending heartbeat a full timeout on return to the foreground', () => {
+      hangRenderer();
+      jest.advanceTimersByTime(HEARTBEAT_INTERVAL_MS);
+      mockFocused.mockReturnValue(false);
+      jest.advanceTimersByTime(HEARTBEAT_TIMEOUT_MS * 4);
+      mockFocused.mockReturnValue(true);
+      jest.advanceTimersByTime(HEARTBEAT_TIMEOUT_MS);
+      expect(failLoadDispatches()).toHaveLength(0);
+      expect(guest.executeJavaScript).toHaveBeenCalledTimes(1);
+      jest.advanceTimersByTime(HEARTBEAT_INTERVAL_MS);
+      expect(failLoadDispatches()).toHaveLength(1);
     });
 
     it('shows the failure view when the page stops answering', () => {
